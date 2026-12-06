@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { User, Terminal, Mail, MapPin, Download, Award, ExternalLink, ShieldCheck, BookOpen } from 'lucide-react';
+import { User, Terminal, Mail, MapPin, Download, Award, ExternalLink, ShieldCheck } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '../../design-system/components/SocialIcons';
+import { ResearchPublicationsSection } from '../../design-system/components/ResearchPublicationsSection';
 import { getPortfolioSummary } from '../../core/api/portfolioApi';
 import { PublicProfile, PublicCertificate, PublicPublication } from '../../core/api/types';
 
@@ -176,43 +177,8 @@ export const AboutPage: React.FC = () => {
         </aside>
       </div>
 
-      {/* Publications Section */}
-      {publications.length > 0 && (
-        <section style={cardStyles} aria-labelledby="pubs-heading">
-          <h2 id="pubs-heading" style={sectionTitleStyles}>
-            <BookOpen size={18} color="var(--accent-primary)" />
-            <span>Research &amp; Publications</span>
-          </h2>
-          <div style={certGridStyles}>
-            {publications.map((pub, index) => (
-              <div key={index} style={certCardStyles}>
-                <div style={certHeaderStyles}>
-                  <h3 style={certTitleStyles}>{pub.title}</h3>
-                  <span style={certDateBadgeStyles}>{pub.publisher} ({pub.year})</span>
-                </div>
-                {pub.role && <p style={certOrgStyles}>{pub.role} • {pub.state}</p>}
-                {pub.abstractSummary && <p style={paragraphStyles}>{pub.abstractSummary}</p>}
-                {pub.doi && (
-                  <p style={certIdStyles}>
-                    DOI: <code>{pub.doi}</code>
-                  </p>
-                )}
-                {pub.url && (
-                  <a
-                    href={pub.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={certLinkStyles}
-                  >
-                    <span>View Publication</span>
-                    <ExternalLink size={12} />
-                  </a>
-                )}
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
+      {/* Research & Publications Section */}
+      <ResearchPublicationsSection publications={publications} />
 
       {/* Certifications Section */}
       {certificates.length > 0 && (

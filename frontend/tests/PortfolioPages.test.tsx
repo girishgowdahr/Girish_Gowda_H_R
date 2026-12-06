@@ -82,6 +82,23 @@ const confirmedSummary = {
   ],
   publications: [
     {
+      id: 'pub-joirem-forestguard',
+      title: 'ForestGuard AI: A Dual-Model Wildfire and Smoke Detection System Using MobileNetV2 and YOLO11n',
+      publisher: 'JOIREM',
+      journal: 'Journal of International Research for Engineering & Management (JOIREM)',
+      year: '2026',
+      publicationDate: 'November 2026',
+      volume: '04',
+      issue: '12',
+      issn: '3107-6696',
+      authors: ['Girish Gowda H R', 'Pruthvi S', 'Dr. Divya T L'],
+      state: 'Published',
+      doi: '10.5281/zenodo.24739838',
+      doiUrl: 'https://doi.org/10.5281/zenodo.24739838',
+      url: 'https://doi.org/10.5281/zenodo.24739838',
+      sortOrder: 1,
+    },
+    {
       id: 'pub-ieee-dt',
       title: 'Digital Twin-Enabled Self-Healing Web Application',
       publisher: 'IEEE',
@@ -89,6 +106,7 @@ const confirmedSummary = {
       state: 'Approved & Published',
       role: 'Co-author (team paper)',
       abstractSummary: 'Co-authored research on AI-driven self-healing architectures and Digital Twin frameworks for resilient, scalable web systems.',
+      sortOrder: 2,
     },
   ],
 };
@@ -106,8 +124,8 @@ describe('Phase 2 Public Portfolio UI Pages', () => {
     );
   });
 
-  it('renders AboutPage with verified operator name, resume link, and research publication', async () => {
-    render(
+  it('renders AboutPage with verified operator name, resume link, and research publications', async () => {
+    const { container } = render(
       <MemoryRouter>
         <AboutPage />
       </MemoryRouter>
@@ -117,9 +135,40 @@ describe('Phase 2 Public Portfolio UI Pages', () => {
       expect(screen.getByRole('heading', { level: 1, name: /about me/i })).toBeInTheDocument();
       expect(screen.getByText('Girish Gowda H R')).toBeInTheDocument();
       expect(screen.getByRole('link', { name: /resume/i })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { level: 2, name: /research & publications/i })).toBeInTheDocument();
+      expect(
+        screen.getByRole('heading', {
+          level: 3,
+          name: /ForestGuard AI: A Dual-Model Wildfire and Smoke Detection System Using MobileNetV2 and YOLO11n/i,
+        })
+      ).toBeInTheDocument();
+      expect(
+        screen.getByText(/Journal of International Research for Engineering & Management \(JOIREM\)/i)
+      ).toBeInTheDocument();
+      expect(screen.getByText(/Girish Gowda H R, Pruthvi S, Dr\. Divya T L/i)).toBeInTheDocument();
+      expect(screen.getByText(/Vol\. 04/i)).toBeInTheDocument();
+      expect(screen.getByText(/Issue 12/i)).toBeInTheDocument();
+      expect(screen.getByText(/November 2026/i)).toBeInTheDocument();
+      expect(screen.getByText(/ISSN \(Online\): 3107-6696/i)).toBeInTheDocument();
+
+      const doiLink = screen.getByRole('link', { name: /10\.5281\/zenodo\.24739838/i });
+      expect(doiLink).toHaveAttribute('href', 'https://doi.org/10.5281/zenodo.24739838');
+      expect(doiLink).toHaveAttribute('target', '_blank');
+
+      const viewPublicationBtn = screen.getByRole('link', { name: /view publication.*ForestGuard AI/i });
+      expect(viewPublicationBtn).toHaveAttribute('href', 'https://doi.org/10.5281/zenodo.24739838');
+      expect(viewPublicationBtn).toHaveAttribute('target', '_blank');
+
+      expect(screen.queryByRole('link', { name: /read pdf/i })).not.toBeInTheDocument();
       expect(screen.getByText(/Digital Twin-Enabled Self-Healing Web Application/i)).toBeInTheDocument();
       expect(screen.getByText(/Certified Fitness Trainer/i)).toBeInTheDocument();
     });
+
+    const results = await axe.run(container);
+    const criticalViolations = results.violations.filter(
+      (v) => v.impact === 'critical' || v.impact === 'serious'
+    );
+    expect(criticalViolations).toHaveLength(0);
   });
 
   it('renders SkillsPage with confirmed categories and competencies', async () => {

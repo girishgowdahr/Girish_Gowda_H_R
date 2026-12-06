@@ -83,8 +83,17 @@ export interface PublicPublication {
   role?: string;
   abstractSummary?: string;
   doi?: string;
+  doiUrl?: string;
   url?: string;
+  pdfUrl?: string;
   conference?: string;
+  journal?: string;
+  authors?: string[];
+  volume?: string;
+  issue?: string;
+  publicationDate?: string;
+  issn?: string;
+  sortOrder?: number;
 }
 
 export interface PublicPortfolioSummary {
