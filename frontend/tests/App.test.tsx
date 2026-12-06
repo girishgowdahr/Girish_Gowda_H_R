@@ -21,10 +21,17 @@ describe('Frontend Skeleton & Base Layout (Task 1.4)', () => {
     expect(mainLandmark).toHaveAttribute('id', 'main-content');
   });
 
-  it('renders lobby hero title and navigation links', () => {
+  it('renders lobby hero title, research publications section, and navigation links', () => {
     render(<App />);
 
     expect(screen.getByRole('heading', { level: 1, name: /welcome to girish/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: /research & publications/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        level: 3,
+        name: /ForestGuard AI: A Dual-Model Wildfire and Smoke Detection System Using MobileNetV2 and YOLO11n/i,
+      })
+    ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /^projects$/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /^skills$/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /^about$/i })).toBeInTheDocument();

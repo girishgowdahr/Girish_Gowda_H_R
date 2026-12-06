@@ -14,6 +14,8 @@ import {
   Sparkles,
   Terminal,
 } from 'lucide-react';
+import { ResearchPublicationsSection } from '../../design-system/components/ResearchPublicationsSection';
+import { VERIFIED_PUBLICATIONS } from '../../core/data/publications';
 
 export const LobbyPage: React.FC = () => {
   const baseUrl = useMemo(() => {
@@ -405,6 +407,11 @@ export const LobbyPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* =====================================================================
+          5.5 RESEARCH & PUBLICATIONS (Reusable Academic Section)
+          ===================================================================== */}
+      <ResearchPublicationsSection publications={VERIFIED_PUBLICATIONS} />
 
       {/* =====================================================================
           6. RECRUITER CONTACT BANNER
