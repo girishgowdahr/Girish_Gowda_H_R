@@ -255,7 +255,7 @@ const activeChipStyles: React.CSSProperties = {
 
 const gridStyles: React.CSSProperties = {
   display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))',
+  gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))',
   gap: '1.5rem',
 };
 

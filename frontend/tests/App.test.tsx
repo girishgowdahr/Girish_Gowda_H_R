@@ -28,7 +28,7 @@ describe('Frontend Skeleton & Base Layout (Task 1.4)', () => {
     expect(
       screen.getByRole('heading', {
         level: 3,
-        name: /RentLoop — Real-Time Peer-to-Peer Rental Marketplace/i,
+        name: /RentLoop – Real-Time Peer-to-Peer Rental Marketplace/i,
       })
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Open RentLoop Live Demo/i })).toHaveAttribute(

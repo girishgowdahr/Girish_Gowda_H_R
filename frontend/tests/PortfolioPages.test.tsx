@@ -32,11 +32,11 @@ const confirmedSummary = {
   featuredProjects: [
     {
       slug: 'rentloop',
-      title: 'RentLoop — Real-Time Peer-to-Peer Rental Marketplace',
-      tagline: 'Full-Stack MERN Platform · Intelligent Booking & Trust Management',
+      title: 'RentLoop – Real-Time Peer-to-Peer Rental Marketplace',
+      tagline: 'Intelligent Booking & Trust Management Platform',
       description: 'Peer-to-peer rental marketplace with Socket.IO real-time messaging and conflict-free booking.',
       category: 'Full-Stack Systems',
-      technologies: ['React 18', 'Node.js', 'Express.js', 'MongoDB Atlas', 'Socket.IO'],
+      technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB Atlas', 'Socket.IO', 'Vite', 'Cloudflare Pages', 'Render'],
       githubUrl: 'https://github.com/girishgowdahr/rentloop',
       liveUrl: 'https://rentloop-bj3.pages.dev',
       featured: true,
@@ -207,7 +207,9 @@ describe('Phase 2 Public Portfolio UI Pages', () => {
 
     await waitFor(() => {
       expect(screen.getByRole('heading', { level: 1, name: /featured projects/i })).toBeInTheDocument();
-      expect(screen.getByText('RentLoop — Real-Time Peer-to-Peer Rental Marketplace')).toBeInTheDocument();
+      expect(screen.getByText('RentLoop – Real-Time Peer-to-Peer Rental Marketplace')).toBeInTheDocument();
+      expect(screen.getByText('Cloudflare Pages')).toBeInTheDocument();
+      expect(screen.getByText('Render')).toBeInTheDocument();
       const liveDemoLink = screen.getByRole('link', { name: /Open Live Demo for RentLoop/i });
       expect(liveDemoLink).toHaveAttribute('href', 'https://rentloop-bj3.pages.dev');
       expect(liveDemoLink).toHaveAttribute('target', '_blank');

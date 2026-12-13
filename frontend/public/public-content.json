@@ -84,11 +84,11 @@
   "featuredProjects": [
     {
       "slug": "rentloop",
-      "title": "RentLoop — Real-Time Peer-to-Peer Rental Marketplace",
-      "tagline": "Full-Stack MERN Platform · Intelligent Booking & Trust Management",
-      "description": "Designed and deployed a peer-to-peer rental marketplace featuring conflict-free atomic reservations, Socket.IO real-time messaging and notifications, OpenStreetMap geospatial discovery, escrow-style security deposit tracking, and role-based analytics dashboards.",
+      "title": "RentLoop – Real-Time Peer-to-Peer Rental Marketplace",
+      "tagline": "Intelligent Booking & Trust Management Platform",
+      "description": "Full-stack peer-to-peer rental marketplace enabling conflict-free atomic bookings, real-time Socket.IO chat and notifications, geospatial discovery, security-deposit trust workflows, and role-based dashboards.",
       "category": "Full-Stack Systems",
-      "technologies": ["React 18", "Node.js", "Express.js", "MongoDB Atlas", "Socket.IO", "Tailwind CSS", "JWT"],
+      "technologies": ["React.js", "Node.js", "Express.js", "MongoDB Atlas", "Socket.IO", "Vite", "Cloudflare Pages", "Render"],
       "githubUrl": "https://github.com/girishgowdahr/rentloop",
       "liveUrl": "https://rentloop-bj3.pages.dev",
       "featured": true,
