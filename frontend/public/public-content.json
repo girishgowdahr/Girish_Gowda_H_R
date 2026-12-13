@@ -83,6 +83,18 @@
   ],
   "featuredProjects": [
     {
+      "slug": "rentloop",
+      "title": "RentLoop — Real-Time Peer-to-Peer Rental Marketplace",
+      "tagline": "Full-Stack MERN Platform · Intelligent Booking & Trust Management",
+      "description": "Designed and deployed a peer-to-peer rental marketplace featuring conflict-free atomic reservations, Socket.IO real-time messaging and notifications, OpenStreetMap geospatial discovery, escrow-style security deposit tracking, and role-based analytics dashboards.",
+      "category": "Full-Stack Systems",
+      "technologies": ["React 18", "Node.js", "Express.js", "MongoDB Atlas", "Socket.IO", "Tailwind CSS", "JWT"],
+      "githubUrl": "https://github.com/girishgowdahr/rentloop",
+      "liveUrl": "https://rentloop-bj3.pages.dev",
+      "featured": true,
+      "sortOrder": 1
+    },
+    {
       "slug": "digital-twin",
       "title": "Digital Twin-Enabled Self-Healing Web Application",
       "tagline": "Team Project (3 members)",
@@ -90,7 +102,7 @@
       "category": "Software Engineering",
       "technologies": ["Java", "Servlet", "HTML", "CSS", "SQL"],
       "featured": true,
-      "sortOrder": 1
+      "sortOrder": 2
     },
     {
       "slug": "population",
@@ -100,7 +112,7 @@
       "category": "Software Engineering",
       "technologies": ["C", "File handling", "CLI"],
       "featured": false,
-      "sortOrder": 2
+      "sortOrder": 3
     }
   ],
   "experience": [],

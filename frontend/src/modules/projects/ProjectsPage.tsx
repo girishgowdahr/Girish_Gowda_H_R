@@ -159,10 +159,10 @@ export const ProjectsPage: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   style={primaryLinkButtonStyles}
-                  aria-label={`Launch live interactive demo for ${project.title}`}
+                  aria-label={`Open Live Demo for ${project.title}`}
                 >
                   <FolderGit2 size={15} />
-                  <span>Launch Live</span>
+                  <span>Live Demo</span>
                   <ExternalLink size={12} />
                 </a>
               )}

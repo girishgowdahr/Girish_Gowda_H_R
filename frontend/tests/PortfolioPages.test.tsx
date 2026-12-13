@@ -31,6 +31,18 @@ const confirmedSummary = {
   ],
   featuredProjects: [
     {
+      slug: 'rentloop',
+      title: 'RentLoop — Real-Time Peer-to-Peer Rental Marketplace',
+      tagline: 'Full-Stack MERN Platform · Intelligent Booking & Trust Management',
+      description: 'Peer-to-peer rental marketplace with Socket.IO real-time messaging and conflict-free booking.',
+      category: 'Full-Stack Systems',
+      technologies: ['React 18', 'Node.js', 'Express.js', 'MongoDB Atlas', 'Socket.IO'],
+      githubUrl: 'https://github.com/girishgowdahr/rentloop',
+      liveUrl: 'https://rentloop-bj3.pages.dev',
+      featured: true,
+      sortOrder: 1,
+    },
+    {
       slug: 'digital-twin',
       title: 'Digital Twin-Enabled Self-Healing Web Application',
       tagline: 'Team Project (3 members)',
@@ -38,7 +50,7 @@ const confirmedSummary = {
       category: 'Software Engineering',
       technologies: ['Java', 'Servlet', 'HTML', 'CSS', 'SQL'],
       featured: true,
-      sortOrder: 1,
+      sortOrder: 2,
     },
     {
       slug: 'population',
@@ -48,7 +60,7 @@ const confirmedSummary = {
       category: 'Software Engineering',
       technologies: ['C', 'File handling', 'CLI'],
       featured: false,
-      sortOrder: 2,
+      sortOrder: 3,
     },
   ],
   experience: [],
@@ -195,6 +207,12 @@ describe('Phase 2 Public Portfolio UI Pages', () => {
 
     await waitFor(() => {
       expect(screen.getByRole('heading', { level: 1, name: /featured projects/i })).toBeInTheDocument();
+      expect(screen.getByText('RentLoop — Real-Time Peer-to-Peer Rental Marketplace')).toBeInTheDocument();
+      const liveDemoLink = screen.getByRole('link', { name: /Open Live Demo for RentLoop/i });
+      expect(liveDemoLink).toHaveAttribute('href', 'https://rentloop-bj3.pages.dev');
+      expect(liveDemoLink).toHaveAttribute('target', '_blank');
+      const sourceLink = screen.getByRole('link', { name: /Source code for RentLoop/i });
+      expect(sourceLink).toHaveAttribute('href', 'https://github.com/girishgowdahr/rentloop');
       expect(screen.getByText('Digital Twin-Enabled Self-Healing Web Application')).toBeInTheDocument();
       expect(screen.getByText('Population Analysis of Karnataka Districts')).toBeInTheDocument();
     });

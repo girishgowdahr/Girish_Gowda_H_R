@@ -21,10 +21,24 @@ describe('Frontend Skeleton & Base Layout (Task 1.4)', () => {
     expect(mainLandmark).toHaveAttribute('id', 'main-content');
   });
 
-  it('renders lobby hero title, research publications section, and navigation links', () => {
+  it('renders lobby hero title, featured RentLoop and research publications sections, and navigation links', () => {
     render(<App />);
 
     expect(screen.getByRole('heading', { level: 1, name: /welcome to girish/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        level: 3,
+        name: /RentLoop — Real-Time Peer-to-Peer Rental Marketplace/i,
+      })
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Open RentLoop Live Demo/i })).toHaveAttribute(
+      'href',
+      'https://rentloop-bj3.pages.dev'
+    );
+    expect(screen.getByRole('link', { name: /View RentLoop source code on GitHub/i })).toHaveAttribute(
+      'href',
+      'https://github.com/girishgowdahr/rentloop'
+    );
     expect(screen.getByRole('heading', { level: 2, name: /research & publications/i })).toBeInTheDocument();
     expect(
       screen.getByRole('heading', {

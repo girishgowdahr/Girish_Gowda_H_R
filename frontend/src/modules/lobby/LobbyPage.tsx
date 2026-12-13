@@ -181,7 +181,70 @@ export const LobbyPage: React.FC = () => {
         </div>
 
         <div style={projectsGridStyles}>
-          {/* Project 1: Digital Twin */}
+          {/* Project 1: RentLoop Marketplace */}
+          <article style={projectCardStyles}>
+            <div style={projectCardHeaderStyles}>
+              <div style={projectTaglineBadgeStyles}>
+                <Sparkles size={12} color="var(--accent-lavender)" />
+                <span>LIVE FULL-STACK PLATFORM</span>
+              </div>
+              <span style={projectTypeTagStyles}>MERN &amp; Socket.IO</span>
+            </div>
+
+            <h3 style={projectTitleStyles}>
+              RentLoop — Real-Time Peer-to-Peer Rental Marketplace
+            </h3>
+
+            <p style={projectDescStyles}>
+              Engineered and deployed a real-time peer-to-peer rental marketplace featuring conflict-free booking
+              workflows, live messaging, geospatial search, and escrow-style trust management.
+            </p>
+
+            <ul style={bulletListStyles}>
+              <li style={bulletItemStyles}>
+                Implemented atomic date-overlap validation, multi-role dashboards (Renter, Owner, Admin), and Razorpay test/simulation payments.
+              </li>
+              <li style={bulletItemStyles}>
+                Built JWT-authenticated Socket.IO channels for real-time chat, typing indicators, and instant booking notifications.
+              </li>
+              <li style={bulletItemStyles}>
+                Deployed frontend on Cloudflare Pages, backend API on Render, and database on MongoDB Atlas.
+              </li>
+            </ul>
+
+            <div style={techPillsRowStyles}>
+              <span style={techPillStyles}>React 18</span>
+              <span style={techPillStyles}>Node.js / Express</span>
+              <span style={techPillStyles}>MongoDB Atlas</span>
+              <span style={techPillStyles}>Socket.IO</span>
+              <span style={techPillStyles}>Tailwind CSS</span>
+            </div>
+
+            <div style={{ ...projectCardFooterStyles, display: 'flex', flexWrap: 'wrap', gap: '1.1rem', alignItems: 'center' }}>
+              <a
+                href="https://rentloop-bj3.pages.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={projectCardLinkStyles}
+                aria-label="Open RentLoop Live Demo"
+              >
+                <span>Live Demo</span>
+                <ExternalLink size={14} />
+              </a>
+              <a
+                href="https://github.com/girishgowdahr/rentloop"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ ...projectCardLinkStyles, color: 'var(--text-secondary)' }}
+                aria-label="View RentLoop source code on GitHub"
+              >
+                <span>GitHub Source</span>
+                <ExternalLink size={14} />
+              </a>
+            </div>
+          </article>
+
+          {/* Project 2: Digital Twin */}
           <article style={projectCardStyles}>
             <div style={projectCardHeaderStyles}>
               <div style={projectTaglineBadgeStyles}>
