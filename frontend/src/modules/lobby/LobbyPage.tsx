@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -15,49 +15,80 @@ import {
   Terminal,
 } from 'lucide-react';
 import { ResearchPublicationsSection } from '../../design-system/components/ResearchPublicationsSection';
-import { VERIFIED_PUBLICATIONS } from '../../core/data/publications';
+import { getPortfolioSummary } from '../../core/api/portfolioApi';
+import { PublicPortfolioSummary } from '../../core/api/types';
 
 export const LobbyPage: React.FC = () => {
+  const [summary, setSummary] = useState<PublicPortfolioSummary | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let mounted = true;
+    getPortfolioSummary()
+      .then((data) => {
+        if (mounted) {
+          setSummary(data);
+          setLoading(false);
+        }
+      })
+      .catch(() => {
+        if (mounted) setLoading(false);
+      });
+
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
   const baseUrl = useMemo(() => {
     return (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
   }, []);
 
-  const photoUrl = useMemo(() => {
-    return `${baseUrl}/assets/girish_portrait.jpg`;
-  }, [baseUrl]);
+  const photoUrl = `${baseUrl}/assets/girish_portrait.jpg`;
+  const profile = summary?.profile;
+  const projects = summary?.featuredProjects || [];
+  const skillCategories = summary?.skillCategories || [];
+  const educations = summary?.education || [];
+  const publications = summary?.publications || [];
+
+  const bcaEntry = educations.find((e) => e.degree.toUpperCase().includes('BCA'));
+  const mcaEntry = educations.find((e) => e.degree.toUpperCase().includes('MCA'));
+  const bcaScoreDisplay = bcaEntry?.gradeOrGpa?.match(/[\d.]+/)?.[0] || '8.91';
+  const mcaYearDisplay = String(mcaEntry?.endYear || '2027');
+
+  const skillGroupIcon = (index: number) => {
+    const mod = index % 4;
+    if (mod === 0) return <Code2 size={20} color="var(--accent-lavender)" />;
+    if (mod === 1) return <Layers size={20} color="var(--accent-lavender)" />;
+    if (mod === 2) return <Database size={20} color="var(--accent-lavender)" />;
+    return <Terminal size={20} color="var(--accent-lavender)" />;
+  };
 
   return (
-    <div style={pageContainerStyles}>
-      {/* =====================================================================
-          1. HERO SECTION (Ben Roach-Inspired Premium Software Engineer Showcase)
-          ===================================================================== */}
+    <div style={{ ...pageContainerStyles, minHeight: loading ? '100vh' : undefined }}>
+      {/* 1. HERO SECTION */}
       <section style={heroSectionStyles} aria-labelledby="hero-title">
         <div style={heroContentColStyles}>
-          {/* Status Badge */}
           <div style={statusBadgeContainerStyles}>
             <span style={statusBadgeStyles}>
               <span style={statusDotStyles} />
-              <span>Available for Software Engineering Roles (2027) · RVCE MCA Scholar</span>
+              <span>Available for Software Engineering Roles ({mcaYearDisplay}) · RVCE MCA Scholar</span>
             </span>
           </div>
 
-          {/* Primary Typographic Headline */}
           <h1 id="hero-title" style={heroTitleStyles}>
-            Welcome to <span style={highlightNameStyles}>Girish Gowda H R</span>
+            Welcome to <span style={highlightNameStyles}>{profile?.fullName || 'Girish Gowda H R'}</span>
           </h1>
 
           <p style={heroMottoStyles}>
-            Engineering Resilient Distributed Systems, Modern Full-Stack Architectures &amp; Intelligent Applications.
+            {profile?.headline || 'Software Engineer | Java, SQL & Full-Stack Development'}
           </p>
 
           <p style={heroBioStyles}>
-            Master of Computer Applications candidate at <strong>RV College of Engineering, Bengaluru</strong>.
-            Co-author of an <strong>IEEE-published research paper</strong> on Digital Twin self-healing distributed
-            systems. Grounded in core computer science fundamentals across Java, SQL, C, and full-stack development,
-            with a commitment to writing clean, maintainable, and high-performance software.
+            {profile?.bio ||
+              'MCA student at RV College of Engineering with a strong foundation in Java, SQL, and web development.'}
           </p>
 
-          {/* Call to Actions */}
           <div style={heroActionsRowStyles}>
             <Link to="/projects" style={primaryButtonStyles}>
               <span>Explore Featured Projects</span>
@@ -70,31 +101,30 @@ export const LobbyPage: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
               style={secondaryButtonStyles}
-              aria-label="Download Girish Gowda H R resume PDF"
+              aria-label="Download Resume (PDF) for Girish Gowda H R"
             >
               <Download size={15} />
               <span>Download Resume (PDF)</span>
             </a>
           </div>
 
-          {/* Recruiter Quick Connect Strip */}
           <div style={quickMetaRowStyles}>
             <span style={metaItemStyles}>
               <MapPin size={14} color="var(--accent-lavender)" />
-              <span>Bengaluru, Karnataka, India</span>
+              <span>{profile?.location || 'Bengaluru, Karnataka'}</span>
             </span>
             <span style={metaDividerStyles}>•</span>
             <a
-              href="mailto:girishgowdahr.mca25@rvce.edu.in"
+              href={`mailto:${profile?.email || 'girishgowdahr.mca25@rvce.edu.in'}`}
               style={metaLinkStyles}
               title="Send email to Girish Gowda H R"
             >
               <Mail size={14} color="var(--accent-lavender)" />
-              <span>girishgowdahr.mca25@rvce.edu.in</span>
+              <span>{profile?.email || 'girishgowdahr.mca25@rvce.edu.in'}</span>
             </a>
             <span style={metaDividerStyles}>•</span>
             <a
-              href="https://github.com/girishgowdahr"
+              href={profile?.githubUrl || 'https://github.com/girishgowdahr'}
               target="_blank"
               rel="noopener noreferrer"
               style={metaLinkStyles}
@@ -114,14 +144,17 @@ export const LobbyPage: React.FC = () => {
               <img
                 src={photoUrl}
                 alt="Girish Gowda H R - Aspiring Software Engineer"
-                style={portraitImageStyles}
+                className="portfolio-hero-portrait-img"
+                width={400}
+                height={500}
                 loading="eager"
+                fetchPriority="high"
               />
               <div style={portraitCaptionOverlayStyles}>
                 <div style={portraitCaptionTextColStyles}>
-                  <span style={portraitNameTagStyles}>Girish Gowda H R</span>
+                  <span style={portraitNameTagStyles}>{profile?.fullName || 'Girish Gowda H R'}</span>
                   <span style={portraitRoleTagStyles}>
-                    Aspiring Software Engineer · RVCE MCA '27
+                    Aspiring Software Engineer · RVCE MCA &apos;{mcaYearDisplay.slice(-2)}
                   </span>
                 </div>
                 <div style={verifiedBadgeStyles}>
@@ -134,38 +167,42 @@ export const LobbyPage: React.FC = () => {
         </div>
       </section>
 
-      {/* =====================================================================
-          2. KEY IMPACT METRICS (The Proof Points)
-          ===================================================================== */}
+      {/* 2. KEY ENGINEERING METRICS */}
       <section style={metricsSectionStyles} aria-label="Key Engineering Metrics">
         <div style={metricCardStyles}>
-          <span style={metricNumberStyles}>1</span>
-          <span style={metricLabelStyles}>IEEE Research Publication</span>
-          <p style={metricDescStyles}>Co-authored paper on Digital Twin self-healing distributed web architectures.</p>
+          <span style={metricNumberStyles}>{loading ? '—' : publications.length}</span>
+          <span style={metricLabelStyles}>Research Publications</span>
+          <p style={metricDescStyles}>
+            Verified academic papers across JOIREM (ForestGuard AI) and IEEE (Digital Twin).
+          </p>
         </div>
 
         <div style={metricCardStyles}>
-          <span style={metricNumberStyles}>8.91</span>
+          <span style={metricNumberStyles}>{loading ? '—' : projects.length}</span>
+          <span style={metricLabelStyles}>Engineering Projects</span>
+          <p style={metricDescStyles}>
+            Full-stack systems, analytics platforms, and academic software engineering projects.
+          </p>
+        </div>
+
+        <div style={metricCardStyles}>
+          <span style={metricNumberStyles}>{bcaScoreDisplay}</span>
           <span style={metricLabelStyles}>BCA Degree CGPA</span>
-          <p style={metricDescStyles}>Vidyavahini First Grade College (Academic distinction in Computer Applications).</p>
+          <p style={metricDescStyles}>
+            {bcaEntry?.institution || 'Vidyavahini First Grade College'} ({bcaEntry?.gradeOrGpa || 'CGPA 8.91/10.0'}).
+          </p>
         </div>
 
         <div style={metricCardStyles}>
-          <span style={metricNumberStyles}>2027</span>
+          <span style={metricNumberStyles}>{mcaYearDisplay}</span>
           <span style={metricLabelStyles}>Expected MCA Graduation</span>
-          <p style={metricDescStyles}>RV College of Engineering, Bengaluru (Targeting University Hire SWE roles).</p>
-        </div>
-
-        <div style={metricCardStyles}>
-          <span style={metricNumberStyles}>100%</span>
-          <span style={metricLabelStyles}>Full SDLC Ownership</span>
-          <p style={metricDescStyles}>Experience spanning requirements, architectural design, coding, testing, and deployment.</p>
+          <p style={metricDescStyles}>
+            {mcaEntry?.institution || 'RV College of Engineering'}, Bengaluru.
+          </p>
         </div>
       </section>
 
-      {/* =====================================================================
-          3. FEATURED ENGINEERING PROJECTS
-          ===================================================================== */}
+      {/* 3. FEATURED ENGINEERING PROJECTS */}
       <section style={sectionStyles} aria-labelledby="featured-projects-title">
         <div style={sectionHeaderStyles}>
           <div style={sectionEyebrowStyles}>
@@ -176,176 +213,74 @@ export const LobbyPage: React.FC = () => {
             Featured Engineering Projects
           </h2>
           <p style={sectionSubtitleStyles}>
-            Real-world systems, distributed recovery frameworks, and high-performance applications built with focus on engineering rigor.
+            Projects loaded directly from verified portfolio data. Live Demo links appear only for live deployed systems.
           </p>
         </div>
 
         <div style={projectsGridStyles}>
-          {/* Project 1: RentLoop Marketplace */}
-          <article style={projectCardStyles}>
-            <div style={projectCardHeaderStyles}>
-              <div style={projectTaglineBadgeStyles}>
-                <Sparkles size={12} color="var(--accent-lavender)" />
-                <span>LIVE FULL-STACK PLATFORM</span>
-              </div>
-              <span style={projectTypeTagStyles}>MERN &amp; Socket.IO</span>
-            </div>
+          {projects.map((project) => {
+            const realLiveUrl = project.liveUrl || project.demoUrl;
+            return (
+              <article key={project.slug} style={projectCardStyles}>
+                <div style={projectCardHeaderStyles}>
+                  <div style={projectTaglineBadgeStyles}>
+                    <Sparkles size={12} color="var(--accent-lavender)" />
+                    <span>{project.tagline}</span>
+                  </div>
+                  <span style={projectTypeTagStyles}>{project.category}</span>
+                </div>
 
-            <h3 style={projectTitleStyles}>
-              RentLoop – Real-Time Peer-to-Peer Rental Marketplace
-            </h3>
+                <h3 style={projectTitleStyles}>{project.title}</h3>
 
-            <p style={projectDescStyles}>
-              Full-stack peer-to-peer rental marketplace with intelligent booking and trust management,
-              combining atomic availability checks, real-time Socket.IO messaging, and geospatial discovery.
-            </p>
+                <p style={projectDescStyles}>{project.description}</p>
 
-            <ul style={bulletListStyles}>
-              <li style={bulletItemStyles}>
-                Implemented conflict-free date reservations, multi-role dashboards (Renter, Owner, Admin), and Razorpay test/simulation payments.
-              </li>
-              <li style={bulletItemStyles}>
-                Built JWT-authenticated Socket.IO channels for real-time chat, typing indicators, and instant booking notifications.
-              </li>
-              <li style={bulletItemStyles}>
-                Deployed frontend on Cloudflare Pages, backend API on Render, and database on MongoDB Atlas.
-              </li>
-            </ul>
+                <div style={techPillsRowStyles}>
+                  {project.technologies.map((tech) => (
+                    <span key={tech} style={techPillStyles}>
+                      {tech}
+                    </span>
+                  ))}
+                </div>
 
-            <div style={techPillsRowStyles}>
-              <span style={techPillStyles}>React.js</span>
-              <span style={techPillStyles}>Node.js</span>
-              <span style={techPillStyles}>Express.js</span>
-              <span style={techPillStyles}>MongoDB Atlas</span>
-              <span style={techPillStyles}>Socket.IO</span>
-              <span style={techPillStyles}>Vite</span>
-              <span style={techPillStyles}>Cloudflare Pages</span>
-              <span style={techPillStyles}>Render</span>
-            </div>
-
-            <div style={{ ...projectCardFooterStyles, display: 'flex', flexWrap: 'wrap', gap: '1.1rem', alignItems: 'center' }}>
-              <a
-                href="https://rentloop-bj3.pages.dev"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={projectCardLinkStyles}
-                aria-label="Open RentLoop Live Demo"
-              >
-                <span>Live Demo</span>
-                <ExternalLink size={14} />
-              </a>
-              <a
-                href="https://github.com/girishgowdahr/rentloop"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ ...projectCardLinkStyles, color: 'var(--text-secondary)' }}
-                aria-label="View RentLoop source code on GitHub"
-              >
-                <span>GitHub Source</span>
-                <ExternalLink size={14} />
-              </a>
-            </div>
-          </article>
-
-          {/* Project 2: Digital Twin */}
-          <article style={projectCardStyles}>
-            <div style={projectCardHeaderStyles}>
-              <div style={projectTaglineBadgeStyles}>
-                <Sparkles size={12} color="var(--accent-lavender)" />
-                <span>IEEE PUBLISHED RESEARCH (2026)</span>
-              </div>
-              <span style={projectTypeTagStyles}>Distributed Systems</span>
-            </div>
-
-            <h3 style={projectTitleStyles}>
-              Digital Twin-Enabled Self-Healing Web Application
-            </h3>
-
-            <p style={projectDescStyles}>
-              Architected and developed a distributed self-healing web framework leveraging Digital Twin concepts
-              to continuously monitor system telemetry and auto-recover from runtime failures without manual intervention.
-            </p>
-
-            <ul style={bulletListStyles}>
-              <li style={bulletItemStyles}>
-                Engineered real-time telemetry pipelines and state synchronization between the physical production service and its virtual twin model.
-              </li>
-              <li style={bulletItemStyles}>
-                Implemented automated fault detection routines, health monitoring algorithms, and automatic service recovery flows.
-              </li>
-              <li style={bulletItemStyles}>
-                Co-authored an IEEE-approved and published research paper (2026) validating the resilience and fault tolerance of the architecture.
-              </li>
-            </ul>
-
-            <div style={techPillsRowStyles}>
-              <span style={techPillStyles}>Java</span>
-              <span style={techPillStyles}>Java EE Servlets</span>
-              <span style={techPillStyles}>SQL</span>
-              <span style={techPillStyles}>Distributed State Sync</span>
-              <span style={techPillStyles}>HTML5 / CSS3</span>
-            </div>
-
-            <div style={projectCardFooterStyles}>
-              <Link to="/projects" style={projectCardLinkStyles}>
-                <span>View System Architecture &amp; Case Study</span>
-                <ArrowRight size={14} />
-              </Link>
-            </div>
-          </article>
-
-          {/* Project 2: Karnataka Population Engine */}
-          <article style={projectCardStyles}>
-            <div style={projectCardHeaderStyles}>
-              <div style={projectTaglineBadgeStyles}>
-                <Terminal size={12} color="var(--accent-lavender)" />
-                <span>SYSTEMS PROGRAMMING</span>
-              </div>
-              <span style={projectTypeTagStyles}>C / Systems</span>
-            </div>
-
-            <h3 style={projectTitleStyles}>
-              Population Analysis Engine of Karnataka Districts
-            </h3>
-
-            <p style={projectDescStyles}>
-              High-performance CLI data processing application built in C to ingest, validate, and compute
-              statistical analytics across census demographic datasets for Karnataka districts.
-            </p>
-
-            <ul style={bulletListStyles}>
-              <li style={bulletItemStyles}>
-                Developed custom low-overhead file streaming and parsing algorithms for rapid record validation.
-              </li>
-              <li style={bulletItemStyles}>
-                Implemented structured memory management, sorting mechanisms, and formatted tabular terminal output.
-              </li>
-              <li style={bulletItemStyles}>
-                Enforced rigorous error handling, input verification, and memory safety practices.
-              </li>
-            </ul>
-
-            <div style={techPillsRowStyles}>
-              <span style={techPillStyles}>C</span>
-              <span style={techPillStyles}>File Handling</span>
-              <span style={techPillStyles}>Memory Management</span>
-              <span style={techPillStyles}>CLI Architecture</span>
-              <span style={techPillStyles}>Data Structures</span>
-            </div>
-
-            <div style={projectCardFooterStyles}>
-              <Link to="/projects" style={projectCardLinkStyles}>
-                <span>View Technical Details</span>
-                <ArrowRight size={14} />
-              </Link>
-            </div>
-          </article>
+                <div style={projectCardFooterStyles}>
+                  {realLiveUrl && (
+                    <a
+                      href={realLiveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={projectCardLinkStyles}
+                      aria-label={`Open ${project.title} Live Demo`}
+                    >
+                      <span>Live Demo</span>
+                      <ExternalLink size={14} />
+                    </a>
+                  )}
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ ...projectCardLinkStyles, color: 'var(--text-secondary)' }}
+                      aria-label={`GitHub Source for ${project.title}`}
+                    >
+                      <span>GitHub Source</span>
+                      <ExternalLink size={14} />
+                    </a>
+                  )}
+                  {!realLiveUrl && !project.githubUrl && (
+                    <Link to="/projects" style={projectCardLinkStyles}>
+                      <span>View Project Details</span>
+                      <ArrowRight size={14} />
+                    </Link>
+                  )}
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 
-      {/* =====================================================================
-          4. TECHNICAL COMPETENCIES (Categorized Skills Matrix)
-          ===================================================================== */}
+      {/* 4. TECHNICAL COMPETENCIES (Synced with public-content.json) */}
       <section style={sectionStyles} aria-labelledby="skills-matrix-title">
         <div style={sectionHeaderStyles}>
           <div style={sectionEyebrowStyles}>
@@ -361,137 +296,75 @@ export const LobbyPage: React.FC = () => {
         </div>
 
         <div style={skillsGridStyles}>
-          <div style={skillCardStyles}>
-            <div style={skillCardHeaderStyles}>
-              <Code2 size={20} color="var(--accent-lavender)" />
-              <h3 style={skillGroupTitleStyles}>Programming Languages</h3>
+          {skillCategories.map((cat, idx) => (
+            <div key={cat.name} style={skillCardStyles}>
+              <div style={skillCardHeaderStyles}>
+                {skillGroupIcon(idx)}
+                <h3 style={skillGroupTitleStyles}>{cat.name}</h3>
+              </div>
+              <div style={skillListStyles}>
+                {cat.items.map((item) => (
+                  <span key={item.name} style={skillPillStyles}>
+                    {item.name}
+                  </span>
+                ))}
+              </div>
             </div>
-            <div style={skillListStyles}>
-              <span style={skillPillStyles}>Java (OOP, Collections, Exceptions, File I/O)</span>
-              <span style={skillPillStyles}>Python</span>
-              <span style={skillPillStyles}>C (Pointers, Memory, CLI)</span>
-              <span style={skillPillStyles}>SQL</span>
-            </div>
-          </div>
-
-          <div style={skillCardStyles}>
-            <div style={skillCardHeaderStyles}>
-              <Layers size={20} color="var(--accent-lavender)" />
-              <h3 style={skillGroupTitleStyles}>Web &amp; Full-Stack</h3>
-            </div>
-            <div style={skillListStyles}>
-              <span style={skillPillStyles}>React 19 &amp; TypeScript</span>
-              <span style={skillPillStyles}>Java Servlets (Java EE)</span>
-              <span style={skillPillStyles}>HTML5 &amp; CSS3</span>
-              <span style={skillPillStyles}>RESTful API Design</span>
-              <span style={skillPillStyles}>Reusable Component Architecture</span>
-            </div>
-          </div>
-
-          <div style={skillCardStyles}>
-            <div style={skillCardHeaderStyles}>
-              <Database size={20} color="var(--accent-lavender)" />
-              <h3 style={skillGroupTitleStyles}>Databases &amp; Systems</h3>
-            </div>
-            <div style={skillListStyles}>
-              <span style={skillPillStyles}>SQL (DDL, DML, DQL, DCL, TCL)</span>
-              <span style={skillPillStyles}>Sub-queries &amp; Complex Joins</span>
-              <span style={skillPillStyles}>Schema Normalization</span>
-              <span style={skillPillStyles}>Data Structures &amp; Algorithms</span>
-              <span style={skillPillStyles}>Distributed Systems Fundamentals</span>
-            </div>
-          </div>
-
-          <div style={skillCardStyles}>
-            <div style={skillCardHeaderStyles}>
-              <Terminal size={20} color="var(--accent-lavender)" />
-              <h3 style={skillGroupTitleStyles}>Tools, Practices &amp; AI</h3>
-            </div>
-            <div style={skillListStyles}>
-              <span style={skillPillStyles}>Git &amp; GitHub Version Control</span>
-              <span style={skillPillStyles}>Agile / Scrum Collaboration</span>
-              <span style={skillPillStyles}>Software Development Lifecycle (SDLC)</span>
-              <span style={skillPillStyles}>Machine Learning (scikit-learn)</span>
-              <span style={skillPillStyles}>Computer Vision Fundamentals</span>
-            </div>
-          </div>
+          ))}
         </div>
       </section>
 
-      {/* =====================================================================
-          5. ACADEMIC & RESEARCH FOUNDATION
-          ===================================================================== */}
+      {/* 5. ACADEMIC FOUNDATION (Synced with public-content.json) */}
       <section style={sectionStyles} aria-labelledby="academic-foundation-title">
         <div style={sectionHeaderStyles}>
           <div style={sectionEyebrowStyles}>
             <GraduationCap size={16} color="var(--accent-lavender)" />
-            <span>ACADEMIC MERIT &amp; RESEARCH</span>
+            <span>ACADEMIC MERIT</span>
           </div>
           <h2 id="academic-foundation-title" style={sectionTitleStyles}>
-            Education &amp; Research Credentials
+            Education &amp; Credentials
           </h2>
         </div>
 
         <div style={timelineGridStyles}>
-          {/* RVCE */}
-          <div style={timelineCardStyles}>
-            <div style={timelineHeaderStyles}>
-              <span style={timelineYearBadgeStyles}>2025 – 2027 (Expected)</span>
-              <span style={timelineStatusTagStyles}>In Progress</span>
+          {educations.map((edu, index) => (
+            <div key={`${edu.degree}-${index}`} style={timelineCardStyles}>
+              <div style={timelineHeaderStyles}>
+                <span style={timelineYearBadgeStyles}>
+                  {edu.startYear && edu.startYear > 0
+                    ? `${edu.startYear} – ${edu.endYear || 'Present'}`
+                    : `Completed ${edu.endYear}`}
+                </span>
+                {edu.gradeOrGpa ? (
+                  <span style={timelineDistinctionTagStyles}>{edu.gradeOrGpa}</span>
+                ) : (
+                  <span style={timelineStatusTagStyles}>In Progress</span>
+                )}
+              </div>
+              <h3 style={timelineDegreeStyles}>
+                {edu.degree} — {edu.fieldOfStudy}
+              </h3>
+              <p style={timelineInstitutionStyles}>{edu.institution}</p>
+              {edu.description && <p style={timelineDescStyles}>{edu.description}</p>}
             </div>
-            <h3 style={timelineDegreeStyles}>Master of Computer Applications (MCA)</h3>
-            <p style={timelineInstitutionStyles}>RV College of Engineering, Bengaluru</p>
-            <p style={timelineDescStyles}>
-              Advanced coursework in Distributed Systems, System Design, Advanced Algorithms, and Cloud Computing.
-            </p>
-          </div>
-
-          {/* Vidyavahini */}
-          <div style={timelineCardStyles}>
-            <div style={timelineHeaderStyles}>
-              <span style={timelineYearBadgeStyles}>2021 – 2024</span>
-              <span style={timelineDistinctionTagStyles}>CGPA 8.91 / 10.0</span>
-            </div>
-            <h3 style={timelineDegreeStyles}>Bachelor of Computer Applications (BCA)</h3>
-            <p style={timelineInstitutionStyles}>Vidyavahini First Grade College, Tumkur</p>
-            <p style={timelineDescStyles}>
-              Graduated with Academic Distinction. Coursework in Data Structures, Java, C, Database Management Systems, and Software Engineering.
-            </p>
-          </div>
-
-          {/* IEEE Publication */}
-          <div style={timelineCardStyles}>
-            <div style={timelineHeaderStyles}>
-              <span style={timelineYearBadgeStyles}>IEEE Published · 2026</span>
-              <span style={timelinePublicationTagStyles}>Research Co-Author</span>
-            </div>
-            <h3 style={timelineDegreeStyles}>Digital Twin-Enabled Self-Healing Web Application</h3>
-            <p style={timelineInstitutionStyles}>Institute of Electrical and Electronics Engineers (IEEE)</p>
-            <p style={timelineDescStyles}>
-              Published research proposing an AI-augmented telemetry and self-healing architecture for distributed web systems.
-            </p>
-          </div>
+          ))}
         </div>
       </section>
 
-      {/* =====================================================================
-          5.5 RESEARCH & PUBLICATIONS (Reusable Academic Section)
-          ===================================================================== */}
-      <ResearchPublicationsSection publications={VERIFIED_PUBLICATIONS} />
+      {/* 5.5 RESEARCH & PUBLICATIONS (Synced with public-content.json) */}
+      <ResearchPublicationsSection publications={publications} />
 
-      {/* =====================================================================
-          6. RECRUITER CONTACT BANNER
-          ===================================================================== */}
+      {/* 6. RECRUITER CONTACT BANNER */}
       <section style={contactBannerStyles} aria-label="Recruiter Contact Card">
         <div style={contactContentStyles}>
           <h2 style={contactTitleStyles}>Looking for an ambitious, fundamentals-focused Software Engineer?</h2>
           <p style={contactSubtitleStyles}>
-            I am actively seeking University Hire Software Engineer roles starting in 2027. Open to discussing internships,
-            graduate programs, and full-time engineering opportunities at Google, Amazon, Cisco, NetApp, Samsung R&amp;D, and leading tech companies.
+            Seeking a University Hire Software Engineer role ({mcaYearDisplay}) to deliver reliable full-stack and
+            distributed software solutions.
           </p>
           <div style={contactActionsRowStyles}>
             <a
-              href="mailto:girishgowdahr.mca25@rvce.edu.in"
+              href={`mailto:${profile?.email || 'girishgowdahr.mca25@rvce.edu.in'}`}
               style={primaryButtonStyles}
             >
               <Mail size={16} />
@@ -508,7 +381,7 @@ export const LobbyPage: React.FC = () => {
               <span>Download Official Resume</span>
             </a>
             <a
-              href="https://github.com/girishgowdahr"
+              href={profile?.githubUrl || 'https://github.com/girishgowdahr'}
               target="_blank"
               rel="noopener noreferrer"
               style={secondaryButtonStyles}
@@ -523,10 +396,6 @@ export const LobbyPage: React.FC = () => {
   );
 };
 
-// =============================================================================
-// MIDNIGHT NAVY & BEN ROACH STYLING SYSTEM
-// =============================================================================
-
 const pageContainerStyles: React.CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
@@ -536,7 +405,7 @@ const pageContainerStyles: React.CSSProperties = {
 
 const heroSectionStyles: React.CSSProperties = {
   display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
   gap: '3rem',
   alignItems: 'center',
   padding: '1rem 0 2rem',
@@ -546,6 +415,7 @@ const heroContentColStyles: React.CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
   gap: '1.25rem',
+  minWidth: 0,
 };
 
 const statusBadgeContainerStyles: React.CSSProperties = {
@@ -569,6 +439,7 @@ const statusBadgeStyles: React.CSSProperties = {
 const statusDotStyles: React.CSSProperties = {
   width: '7px',
   height: '7px',
+  flexShrink: 0,
   borderRadius: '50%',
   backgroundColor: 'var(--accent-emerald)',
   boxShadow: '0 0 8px rgba(16, 185, 129, 0.7)',
@@ -651,7 +522,7 @@ const quickMetaRowStyles: React.CSSProperties = {
   gap: '0.75rem',
   marginTop: '0.75rem',
   fontSize: '0.825rem',
-  color: 'var(--text-muted)',
+  color: 'var(--text-secondary)',
 };
 
 const metaItemStyles: React.CSSProperties = {
@@ -673,7 +544,6 @@ const metaDividerStyles: React.CSSProperties = {
   color: 'var(--border-subtle)',
 };
 
-/* Portrait Visual */
 const heroPortraitColStyles: React.CSSProperties = {
   display: 'flex',
   justifyContent: 'center',
@@ -705,15 +575,6 @@ const portraitContainerStyles: React.CSSProperties = {
   boxShadow: 'var(--shadow-card)',
 };
 
-const portraitImageStyles: React.CSSProperties = {
-  width: '100%',
-  height: '440px',
-  objectFit: 'cover',
-  objectPosition: 'center 15%',
-  display: 'block',
-  backgroundColor: '#0B1120',
-};
-
 const portraitCaptionOverlayStyles: React.CSSProperties = {
   padding: '1rem 1.25rem',
   backgroundColor: 'var(--bg-secondary)',
@@ -721,6 +582,7 @@ const portraitCaptionOverlayStyles: React.CSSProperties = {
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'space-between',
+  flexWrap: 'wrap',
   gap: '0.75rem',
 };
 
@@ -754,10 +616,9 @@ const verifiedBadgeStyles: React.CSSProperties = {
   border: '1px solid rgba(165, 180, 252, 0.25)',
 };
 
-/* Metrics Section */
 const metricsSectionStyles: React.CSSProperties = {
   display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
   gap: '1.25rem',
 };
 
@@ -769,7 +630,6 @@ const metricCardStyles: React.CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
   gap: '0.35rem',
-  transition: 'border-color var(--transition-fast), transform var(--transition-fast)',
 };
 
 const metricNumberStyles: React.CSSProperties = {
@@ -793,7 +653,6 @@ const metricDescStyles: React.CSSProperties = {
   marginTop: '0.25rem',
 };
 
-/* Section Common */
 const sectionStyles: React.CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
@@ -831,7 +690,6 @@ const sectionSubtitleStyles: React.CSSProperties = {
   maxWidth: '700px',
 };
 
-/* Projects Grid */
 const projectsGridStyles: React.CSSProperties = {
   display: 'grid',
   gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
@@ -846,13 +704,13 @@ const projectCardStyles: React.CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
   gap: '1rem',
-  transition: 'border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast)',
 };
 
 const projectCardHeaderStyles: React.CSSProperties = {
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'space-between',
+  flexWrap: 'wrap',
   gap: '0.75rem',
 };
 
@@ -872,7 +730,7 @@ const projectTaglineBadgeStyles: React.CSSProperties = {
 
 const projectTypeTagStyles: React.CSSProperties = {
   fontSize: '0.75rem',
-  color: 'var(--text-muted)',
+  color: 'var(--text-secondary)',
   fontWeight: 500,
 };
 
@@ -886,20 +744,6 @@ const projectTitleStyles: React.CSSProperties = {
 const projectDescStyles: React.CSSProperties = {
   fontSize: '0.9rem',
   lineHeight: 1.6,
-  color: 'var(--text-secondary)',
-};
-
-const bulletListStyles: React.CSSProperties = {
-  paddingLeft: '1.2rem',
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '0.45rem',
-  margin: '0.25rem 0',
-};
-
-const bulletItemStyles: React.CSSProperties = {
-  fontSize: '0.85rem',
-  lineHeight: 1.55,
   color: 'var(--text-secondary)',
 };
 
@@ -924,6 +768,10 @@ const techPillStyles: React.CSSProperties = {
 const projectCardFooterStyles: React.CSSProperties = {
   paddingTop: '0.75rem',
   borderTop: '1px solid var(--border-subtle)',
+  display: 'flex',
+  flexWrap: 'wrap',
+  gap: '1.1rem',
+  alignItems: 'center',
 };
 
 const projectCardLinkStyles: React.CSSProperties = {
@@ -936,10 +784,9 @@ const projectCardLinkStyles: React.CSSProperties = {
   textDecoration: 'none',
 };
 
-/* Skills Grid */
 const skillsGridStyles: React.CSSProperties = {
   display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
   gap: '1.25rem',
 };
 
@@ -980,10 +827,9 @@ const skillPillStyles: React.CSSProperties = {
   borderRadius: 'var(--radius-sm)',
 };
 
-/* Timeline Grid */
 const timelineGridStyles: React.CSSProperties = {
   display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
   gap: '1.25rem',
 };
 
@@ -1031,16 +877,6 @@ const timelineDistinctionTagStyles: React.CSSProperties = {
   border: '1px solid rgba(56, 189, 248, 0.25)',
 };
 
-const timelinePublicationTagStyles: React.CSSProperties = {
-  fontSize: '0.7rem',
-  fontWeight: 600,
-  color: 'var(--accent-orange)',
-  backgroundColor: 'var(--accent-orange-dim)',
-  padding: '0.15rem 0.45rem',
-  borderRadius: 'var(--radius-xs)',
-  border: '1px solid rgba(249, 115, 22, 0.25)',
-};
-
 const timelineDegreeStyles: React.CSSProperties = {
   fontSize: '1.05rem',
   fontWeight: 700,
@@ -1056,11 +892,10 @@ const timelineInstitutionStyles: React.CSSProperties = {
 const timelineDescStyles: React.CSSProperties = {
   fontSize: '0.825rem',
   lineHeight: 1.55,
-  color: 'var(--text-muted)',
+  color: 'var(--text-secondary)',
   marginTop: '0.25rem',
 };
 
-/* Contact Card Banner */
 const contactBannerStyles: React.CSSProperties = {
   backgroundColor: 'var(--bg-secondary)',
   border: '1px solid var(--border-subtle)',

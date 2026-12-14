@@ -25,7 +25,6 @@ body {
   flex-direction: column;
   background-color: var(--bg-main);
   background-image: radial-gradient(circle at 50% 0%, #0c1322 0%, var(--bg-main) 65%);
-  background-attachment: fixed;
   overflow-x: hidden;
 }
 
@@ -102,4 +101,82 @@ a:hover {
 
 ::-webkit-scrollbar-thumb:hover {
   background: #334155;
+}
+
+/* Responsive Navigation Layout */
+.portfolio-nav-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.portfolio-nav-desktop {
+  display: none;
+  align-items: center;
+}
+
+.portfolio-nav-mobile-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.portfolio-nav-drawer {
+  width: 100%;
+  border-top: 1px solid var(--border-subtle);
+  background-color: rgba(2, 6, 23, 0.98);
+  padding: 0.75rem 1.25rem 1rem;
+}
+
+.portfolio-nav-drawer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .portfolio-nav-inner {
+    padding: 0.85rem 1.5rem;
+    flex-wrap: nowrap;
+  }
+
+  .portfolio-nav-desktop {
+    display: flex;
+  }
+
+  .portfolio-nav-mobile-toggle,
+  .portfolio-nav-drawer {
+    display: none;
+  }
+}
+
+@media (max-width: 479px) {
+  .portfolio-nav-brand-subtext,
+  .portfolio-nav-enclave-label {
+    display: none;
+  }
+}
+
+.portfolio-hero-portrait-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  max-height: 440px;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
+  background-color: #0b1120;
 }

@@ -274,7 +274,7 @@ const subtitleStyles: React.CSSProperties = {
 
 const gridStyles: React.CSSProperties = {
   display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
   gap: '1.75rem',
 };
 
@@ -382,7 +382,7 @@ const contactLinkStyles: React.CSSProperties = {
 
 const certGridStyles: React.CSSProperties = {
   display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
   gap: '1.25rem',
 };
 

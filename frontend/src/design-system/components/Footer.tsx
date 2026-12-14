@@ -45,8 +45,6 @@ export const Footer: React.FC = () => {
             <Shield size={14} />
             <span>Privacy</span>
           </NavLink>
-
-          <span style={badgeStyles}>WCAG 2.2 AAA Compliant</span>
         </div>
       </div>
     </footer>
@@ -84,7 +82,7 @@ const copyrightStyles: React.CSSProperties = {
 
 const disclaimerStyles: React.CSSProperties = {
   fontSize: '0.8rem',
-  color: 'var(--text-muted)',
+  color: 'var(--text-secondary)',
 };
 
 const linksColStyles: React.CSSProperties = {
@@ -102,15 +100,4 @@ const linkStyles: React.CSSProperties = {
   color: 'var(--text-secondary)',
   textDecoration: 'none',
   transition: 'color var(--transition-fast)',
-};
-
-const badgeStyles: React.CSSProperties = {
-  fontSize: '0.72rem',
-  fontWeight: 600,
-  letterSpacing: '0.04em',
-  padding: '0.25rem 0.6rem',
-  background: 'rgba(16, 185, 129, 0.08)',
-  color: 'var(--accent-emerald)',
-  border: '1px solid rgba(16, 185, 129, 0.25)',
-  borderRadius: 'var(--radius-sm)',
 };

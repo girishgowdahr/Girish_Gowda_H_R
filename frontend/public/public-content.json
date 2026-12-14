@@ -90,9 +90,20 @@
       "category": "Full-Stack Systems",
       "technologies": ["React.js", "Node.js", "Express.js", "MongoDB Atlas", "Socket.IO", "Vite", "Cloudflare Pages", "Render"],
       "githubUrl": "https://github.com/girishgowdahr/rentloop",
-      "liveUrl": "https://rentloop-bj3.pages.dev",
+      "liveUrl": "https://rentloop-bj3.pages.dev/",
       "featured": true,
       "sortOrder": 1
+    },
+    {
+      "slug": "url-shortener",
+      "title": "Automated URL Shortener with Analytics V2",
+      "tagline": "MCA Semester III Project-Based Learning (PBL)",
+      "description": "Full-stack MERN URL shortener supporting custom vanity aliases, expiration dates with HTTP 410 handling, scannable PNG QR codes, CSV exports, and JWT-authenticated visitor analytics.",
+      "category": "Full-Stack Systems",
+      "technologies": ["React 18", "Node.js", "Express.js", "MongoDB", "Mongoose", "JWT", "Recharts", "qrcode.react", "Vite"],
+      "githubUrl": "https://github.com/girishgowdahr/FSAD_PBL",
+      "featured": true,
+      "sortOrder": 2
     },
     {
       "slug": "digital-twin",
@@ -102,7 +113,7 @@
       "category": "Software Engineering",
       "technologies": ["Java", "Servlet", "HTML", "CSS", "SQL"],
       "featured": true,
-      "sortOrder": 2
+      "sortOrder": 3
     },
     {
       "slug": "population",
@@ -112,7 +123,7 @@
       "category": "Software Engineering",
       "technologies": ["C", "File handling", "CLI"],
       "featured": false,
-      "sortOrder": 3
+      "sortOrder": 4
     }
   ],
   "experience": [],

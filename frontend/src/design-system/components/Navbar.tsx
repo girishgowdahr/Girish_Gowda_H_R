@@ -1,11 +1,35 @@
-import React from 'react';
-import { NavLink } from 'react-router-dom';
-import { Shield, Download, Code2 } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
+import { Shield, Download, Code2, Menu, X } from 'lucide-react';
+
+const NAV_ITEMS = [
+  { to: '/about', label: 'About' },
+  { to: '/projects', label: 'Projects' },
+  { to: '/skills', label: 'Skills' },
+  { to: '/education', label: 'Education' },
+  { to: '/experience', label: 'Experience' },
+];
 
 export const Navbar: React.FC = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
+
   return (
     <header style={headerStyles}>
-      <div style={containerStyles}>
+      <div className="portfolio-nav-inner">
         {/* Brand / Name Logo */}
         <NavLink to="/" style={logoLinkStyles} aria-label="Girish Home">
           <span style={logoBadgeStyles}>
@@ -13,43 +37,27 @@ export const Navbar: React.FC = () => {
           </span>
           <div style={logoTextColStyles}>
             <span style={logoTextStyles}>GIRISH GOWDA H R</span>
-            <span style={logoSubTextStyles}>RVCE MCA '27</span>
+            <span className="portfolio-nav-brand-subtext" style={logoSubTextStyles}>
+              RVCE MCA &apos;27
+            </span>
           </div>
           <span style={statusDotStyles} title="Available for Software Engineering Opportunities" />
         </NavLink>
 
-        {/* Navigation Links */}
-        <nav aria-label="Main Navigation" style={navStyles}>
+        {/* Desktop Navigation Links */}
+        <nav aria-label="Main Navigation" className="portfolio-nav-desktop">
           <ul style={navListStyles}>
-            <li>
-              <NavLink to="/about" style={({ isActive }) => navLinkStyles(isActive)}>
-                About
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/projects" style={({ isActive }) => navLinkStyles(isActive)}>
-                Projects
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/skills" style={({ isActive }) => navLinkStyles(isActive)}>
-                Skills
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/education" style={({ isActive }) => navLinkStyles(isActive)}>
-                Education
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/experience" style={({ isActive }) => navLinkStyles(isActive)}>
-                Experience
-              </NavLink>
-            </li>
+            {NAV_ITEMS.map((item) => (
+              <li key={item.to}>
+                <NavLink to={item.to} style={({ isActive }) => navLinkStyles(isActive)}>
+                  {item.label}
+                </NavLink>
+              </li>
+            ))}
           </ul>
         </nav>
 
-        {/* Right Action Buttons */}
+        {/* Right Action Buttons & Mobile Menu Toggle */}
         <div style={rightActionsStyles}>
           <a
             href={`${(import.meta.env.BASE_URL || '/').replace(/\/$/, '')}/resume/Girish_Gowda_H_R_Resume.pdf`}
@@ -71,10 +79,48 @@ export const Navbar: React.FC = () => {
             aria-label="Access Private Dashboard Enclave"
           >
             <Shield size={13} color="var(--accent-lavender)" />
-            <span>ENCLAVE</span>
+            <span className="portfolio-nav-enclave-label">ENCLAVE</span>
           </NavLink>
+
+          <button
+            type="button"
+            className="portfolio-nav-mobile-toggle"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            {menuOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
         </div>
       </div>
+
+      {menuOpen && (
+        <nav
+          id="mobile-navigation"
+          aria-label="Mobile Navigation"
+          className="portfolio-nav-drawer"
+        >
+          <ul className="portfolio-nav-drawer-list">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.to}>
+                <NavLink
+                  to={item.to}
+                  onClick={() => setMenuOpen(false)}
+                  style={({ isActive }) => ({
+                    ...navLinkStyles(isActive),
+                    display: 'block',
+                    width: '100%',
+                    padding: '0.65rem 0.9rem',
+                  })}
+                >
+                  {item.label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </header>
   );
 };
@@ -83,28 +129,19 @@ const headerStyles: React.CSSProperties = {
   position: 'sticky',
   top: 0,
   zIndex: 100,
-  backgroundColor: 'rgba(2, 6, 23, 0.88)',
+  backgroundColor: 'rgba(2, 6, 23, 0.92)',
   backdropFilter: 'blur(16px)',
   WebkitBackdropFilter: 'blur(16px)',
   borderBottom: '1px solid var(--border-subtle)',
   transition: 'background-color var(--transition-normal)',
 };
 
-const containerStyles: React.CSSProperties = {
-  maxWidth: '1240px',
-  margin: '0 auto',
-  padding: '0.85rem 1.5rem',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  gap: '1rem',
-};
-
 const logoLinkStyles: React.CSSProperties = {
   display: 'flex',
   alignItems: 'center',
-  gap: '0.75rem',
+  gap: '0.65rem',
   textDecoration: 'none',
+  minWidth: 0,
 };
 
 const logoBadgeStyles: React.CSSProperties = {
@@ -113,6 +150,7 @@ const logoBadgeStyles: React.CSSProperties = {
   justifyContent: 'center',
   width: '32px',
   height: '32px',
+  flexShrink: 0,
   borderRadius: 'var(--radius-sm)',
   background: 'var(--accent-lavender-dim)',
   border: '1px solid rgba(165, 180, 252, 0.25)',
@@ -125,31 +163,28 @@ const logoTextColStyles: React.CSSProperties = {
 };
 
 const logoTextStyles: React.CSSProperties = {
-  fontSize: '1rem',
+  fontSize: '0.95rem',
   fontWeight: 700,
   letterSpacing: '0.04em',
   color: 'var(--text-primary)',
+  whiteSpace: 'nowrap',
 };
 
 const logoSubTextStyles: React.CSSProperties = {
   fontSize: '0.72rem',
   fontWeight: 500,
   letterSpacing: '0.06em',
-  color: 'var(--text-muted)',
+  color: 'var(--text-secondary)',
 };
 
 const statusDotStyles: React.CSSProperties = {
   width: '7px',
   height: '7px',
+  flexShrink: 0,
   borderRadius: '50%',
   backgroundColor: 'var(--accent-emerald)',
   boxShadow: '0 0 8px rgba(16, 185, 129, 0.6)',
-  marginLeft: '0.2rem',
-};
-
-const navStyles: React.CSSProperties = {
-  display: 'flex',
-  alignItems: 'center',
+  marginLeft: '0.15rem',
 };
 
 const navListStyles: React.CSSProperties = {
@@ -178,7 +213,7 @@ const resumeButtonStyles: React.CSSProperties = {
   gap: '0.45rem',
   fontSize: '0.825rem',
   fontWeight: 600,
-  padding: '0.42rem 0.85rem',
+  padding: '0.42rem 0.75rem',
   borderRadius: 'var(--radius-sm)',
   backgroundColor: 'var(--accent-lavender-dim)',
   border: '1px solid rgba(165, 180, 252, 0.35)',
@@ -190,7 +225,8 @@ const resumeButtonStyles: React.CSSProperties = {
 const rightActionsStyles: React.CSSProperties = {
   display: 'flex',
   alignItems: 'center',
-  gap: '0.75rem',
+  gap: '0.55rem',
+  flexShrink: 0,
 };
 
 const systemBadgeStyles = (isActive: boolean): React.CSSProperties => ({
@@ -200,11 +236,11 @@ const systemBadgeStyles = (isActive: boolean): React.CSSProperties => ({
   fontSize: '0.72rem',
   fontWeight: 600,
   letterSpacing: '0.05em',
-  padding: '0.4rem 0.65rem',
+  padding: '0.42rem 0.65rem',
   borderRadius: 'var(--radius-sm)',
   background: isActive ? 'var(--accent-lavender-dim)' : 'var(--bg-card)',
   border: isActive ? '1px solid rgba(165, 180, 252, 0.35)' : '1px solid var(--border-subtle)',
-  color: isActive ? 'var(--accent-lavender)' : 'var(--text-muted)',
+  color: isActive ? 'var(--accent-lavender)' : 'var(--text-secondary)',
   textDecoration: 'none',
   cursor: 'pointer',
   transition: 'all var(--transition-fast)',

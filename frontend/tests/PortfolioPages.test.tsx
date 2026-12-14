@@ -7,6 +7,7 @@ import { ProjectsPage } from '../src/modules/projects/ProjectsPage';
 import { ExperiencePage } from '../src/modules/experience/ExperiencePage';
 import { EducationPage } from '../src/modules/education/EducationPage';
 import { PrivacyNoticePage } from '../src/modules/privacy/PrivacyNoticePage';
+import { clearPortfolioCache } from '../src/core/api/portfolioApi';
 import axe from 'axe-core';
 
 // Test fixture based on confirmed owner resume data
@@ -38,9 +39,20 @@ const confirmedSummary = {
       category: 'Full-Stack Systems',
       technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB Atlas', 'Socket.IO', 'Vite', 'Cloudflare Pages', 'Render'],
       githubUrl: 'https://github.com/girishgowdahr/rentloop',
-      liveUrl: 'https://rentloop-bj3.pages.dev',
+      liveUrl: 'https://rentloop-bj3.pages.dev/',
       featured: true,
       sortOrder: 1,
+    },
+    {
+      slug: 'url-shortener',
+      title: 'Automated URL Shortener with Analytics V2',
+      tagline: 'MCA Semester III Project-Based Learning (PBL)',
+      description: 'Full-stack MERN URL shortener with custom aliases, expiration, QR codes, and CSV exports.',
+      category: 'Full-Stack Systems',
+      technologies: ['React 18', 'Node.js', 'Express.js', 'MongoDB', 'Vite'],
+      githubUrl: 'https://github.com/girishgowdahr/FSAD_PBL',
+      featured: true,
+      sortOrder: 2,
     },
     {
       slug: 'digital-twin',
@@ -50,7 +62,7 @@ const confirmedSummary = {
       category: 'Software Engineering',
       technologies: ['Java', 'Servlet', 'HTML', 'CSS', 'SQL'],
       featured: true,
-      sortOrder: 2,
+      sortOrder: 3,
     },
     {
       slug: 'population',
@@ -60,7 +72,7 @@ const confirmedSummary = {
       category: 'Software Engineering',
       technologies: ['C', 'File handling', 'CLI'],
       featured: false,
-      sortOrder: 3,
+      sortOrder: 4,
     },
   ],
   experience: [],
@@ -125,6 +137,7 @@ const confirmedSummary = {
 
 describe('Phase 2 Public Portfolio UI Pages', () => {
   beforeEach(() => {
+    clearPortfolioCache();
     vi.stubGlobal(
       'fetch',
       vi.fn().mockImplementation(() =>
@@ -211,10 +224,18 @@ describe('Phase 2 Public Portfolio UI Pages', () => {
       expect(screen.getByText('Cloudflare Pages')).toBeInTheDocument();
       expect(screen.getByText('Render')).toBeInTheDocument();
       const liveDemoLink = screen.getByRole('link', { name: /Open Live Demo for RentLoop/i });
-      expect(liveDemoLink).toHaveAttribute('href', 'https://rentloop-bj3.pages.dev');
+      expect(liveDemoLink).toHaveAttribute('href', 'https://rentloop-bj3.pages.dev/');
       expect(liveDemoLink).toHaveAttribute('target', '_blank');
       const sourceLink = screen.getByRole('link', { name: /Source code for RentLoop/i });
       expect(sourceLink).toHaveAttribute('href', 'https://github.com/girishgowdahr/rentloop');
+      expect(screen.getByText('Automated URL Shortener with Analytics V2')).toBeInTheDocument();
+      const shortenerSource = screen.getByRole('link', {
+        name: /Source code for Automated URL Shortener with Analytics V2/i,
+      });
+      expect(shortenerSource).toHaveAttribute('href', 'https://github.com/girishgowdahr/FSAD_PBL');
+      expect(
+        screen.queryByRole('link', { name: /Open Live Demo for Automated URL Shortener/i })
+      ).not.toBeInTheDocument();
       expect(screen.getByText('Digital Twin-Enabled Self-Healing Web Application')).toBeInTheDocument();
       expect(screen.getByText('Population Analysis of Karnataka Districts')).toBeInTheDocument();
     });

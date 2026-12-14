@@ -6,77 +6,75 @@ import {
   PublicExperience,
   PublicEducation,
   PublicCertificate,
+  PublicPublication,
   PublicModule,
 } from './types';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
+const STATIC_CONTENT_PATH = `${(import.meta.env.BASE_URL || '/').replace(/\/$/, '')}/public-content.json`;
 
-async function fetchWithFallback<T>(endpoint: string, fallbackPath: string): Promise<T> {
-  try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 3500);
+let cachedSummaryPromise: Promise<PublicPortfolioSummary> | null = null;
 
-    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-      signal: controller.signal,
-      headers: {
-        Accept: 'application/json',
-      },
-    });
-    clearTimeout(timeoutId);
+export function clearPortfolioCache(): void {
+  cachedSummaryPromise = null;
+}
 
-    if (response.ok) {
-      return (await response.json()) as T;
+async function fetchStaticContent(): Promise<PublicPortfolioSummary> {
+  const res = await fetch(STATIC_CONTENT_PATH);
+  if (!res.ok) {
+    throw new Error(`Failed to load content from fallback: ${STATIC_CONTENT_PATH}`);
+  }
+  return (await res.json()) as PublicPortfolioSummary;
+}
+
+async function fetchPortfolioSummaryFresh(): Promise<PublicPortfolioSummary> {
+  if (API_BASE_URL) {
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 3500);
+
+      const response = await fetch(`${API_BASE_URL}/api/v1/public/portfolio`, {
+        signal: controller.signal,
+        headers: {
+          Accept: 'application/json',
+        },
+      });
+      clearTimeout(timeoutId);
+
+      if (response.ok) {
+        return (await response.json()) as PublicPortfolioSummary;
+      }
+    } catch {
+      // API is unreachable or timed out; fall through to static bundle fallback
     }
-  } catch {
-    // API is unreachable or timed out; fall through to static bundle fallback
   }
 
-  // Fallback to static public content
-  const fallbackRes = await fetch(fallbackPath);
-  if (!fallbackRes.ok) {
-    throw new Error(`Failed to load content from fallback: ${fallbackPath}`);
-  }
-  return (await fallbackRes.json()) as T;
+  return fetchStaticContent();
 }
 
 export async function getPortfolioSummary(): Promise<PublicPortfolioSummary> {
-  return fetchWithFallback<PublicPortfolioSummary>(
-    '/api/v1/public/portfolio',
-    '/public-content.json'
-  );
+  if (!cachedSummaryPromise) {
+    cachedSummaryPromise = fetchPortfolioSummaryFresh().catch((err) => {
+      cachedSummaryPromise = null;
+      throw err;
+    });
+  }
+  return cachedSummaryPromise;
 }
 
 export async function getProfile(): Promise<PublicProfile> {
-  try {
-    const summary = await getPortfolioSummary();
-    return summary.profile;
-  } catch {
-    const res = await fetch('/public-content.json');
-    const data = await res.json();
-    return data.profile;
-  }
+  const summary = await getPortfolioSummary();
+  return summary.profile;
 }
 
 export async function getSkills(): Promise<PublicSkillCategory[]> {
-  try {
-    const summary = await getPortfolioSummary();
-    return summary.skillCategories;
-  } catch {
-    const res = await fetch('/public-content.json');
-    const data = await res.json();
-    return data.skillCategories;
-  }
+  const summary = await getPortfolioSummary();
+  return summary.skillCategories;
 }
 
 export async function getProjects(): Promise<PublicProject[]> {
-  try {
-    const summary = await getPortfolioSummary();
-    return summary.featuredProjects;
-  } catch {
-    const res = await fetch('/public-content.json');
-    const data = await res.json();
-    return data.featuredProjects;
-  }
+  const summary = await getPortfolioSummary();
+  return summary.featuredProjects;
 }
 
 export async function getProjectBySlug(slug: string): Promise<PublicProject | null> {
@@ -85,63 +83,41 @@ export async function getProjectBySlug(slug: string): Promise<PublicProject | nu
 }
 
 export async function getExperience(): Promise<PublicExperience[]> {
-  try {
-    const summary = await getPortfolioSummary();
-    return summary.experience;
-  } catch {
-    const res = await fetch('/public-content.json');
-    const data = await res.json();
-    return data.experience;
-  }
+  const summary = await getPortfolioSummary();
+  return summary.experience;
 }
 
 export async function getEducation(): Promise<PublicEducation[]> {
-  try {
-    const summary = await getPortfolioSummary();
-    return summary.education;
-  } catch {
-    const res = await fetch('/public-content.json');
-    const data = await res.json();
-    return data.education;
-  }
+  const summary = await getPortfolioSummary();
+  return summary.education;
 }
 
 export async function getCertificates(): Promise<PublicCertificate[]> {
-  try {
-    const summary = await getPortfolioSummary();
-    return summary.certificates;
-  } catch {
-    const res = await fetch('/public-content.json');
-    const data = await res.json();
-    return data.certificates;
-  }
+  const summary = await getPortfolioSummary();
+  return summary.certificates;
 }
 
-export async function getPublications(): Promise<import('./types').PublicPublication[]> {
-  try {
-    const summary = await getPortfolioSummary();
-    return summary.publications || [];
-  } catch {
-    const res = await fetch('/public-content.json');
-    const data = await res.json();
-    return data.publications || [];
-  }
+export async function getPublications(): Promise<PublicPublication[]> {
+  const summary = await getPortfolioSummary();
+  return summary.publications || [];
 }
 
 export async function getPublicModules(): Promise<PublicModule[]> {
-  try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 3000);
-    const response = await fetch(`${API_BASE_URL}/api/v1/public/modules`, {
-      signal: controller.signal,
-      headers: { Accept: 'application/json' },
-    });
-    clearTimeout(timeoutId);
-    if (response.ok) {
-      return (await response.json()) as PublicModule[];
+  if (API_BASE_URL) {
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 3000);
+      const response = await fetch(`${API_BASE_URL}/api/v1/public/modules`, {
+        signal: controller.signal,
+        headers: { Accept: 'application/json' },
+      });
+      clearTimeout(timeoutId);
+      if (response.ok) {
+        return (await response.json()) as PublicModule[];
+      }
+    } catch {
+      // Return standard public navigation
     }
-  } catch {
-    // Return standard public navigation
   }
 
   return [
