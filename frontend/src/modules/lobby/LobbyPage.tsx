@@ -44,7 +44,7 @@ export const LobbyPage: React.FC = () => {
     return (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
   }, []);
 
-  const photoUrl = `${baseUrl}/assets/girish_portrait.jpg`;
+  const photoUrl = `${baseUrl}/assets/girish_portrait.webp`;
   const profile = summary?.profile;
   const projects = summary?.featuredProjects || [];
   const skillCategories = summary?.skillCategories || [];
@@ -86,7 +86,7 @@ export const LobbyPage: React.FC = () => {
 
           <p style={heroBioStyles}>
             {profile?.bio ||
-              'MCA student at RV College of Engineering with a strong foundation in Java, SQL, and web development.'}
+              'MCA student at RV College of Engineering with a strong foundation in Java, SQL, and web development, and hands-on experience across the full software development lifecycle, from design and coding to testing and deployment. Co-authored an IEEE-published research paper on a Digital Twin-enabled self-healing web application, demonstrating applied system design and distributed computing skills. Comfortable working in agile, collaborative team environments and building reusable software components. Seeking a University Hire Software Engineer role to deliver innovative digital solutions and grow within a global engineering team.'}
           </p>
 
           <div style={heroActionsRowStyles}>

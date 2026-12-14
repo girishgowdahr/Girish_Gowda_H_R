@@ -74,8 +74,10 @@ export const ProjectsPage: React.FC = () => {
         </div>
         <div style={operativeAvatarWrapperStyles}>
           <img
-            src={`${(import.meta.env.BASE_URL || '/').replace(/\/$/, '')}/assets/girish_portrait.jpg`}
+            src={`${(import.meta.env.BASE_URL || '/').replace(/\/$/, '')}/assets/girish_portrait.webp`}
             alt="Girish Gowda H R - Software Engineer"
+            width={400}
+            height={500}
             style={operativeAvatarImgStyles}
           />
         </div>

@@ -1,11 +1,9 @@
 import React, { Suspense, lazy } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
 import { AppLayout } from '../design-system/layouts/AppLayout';
+import { LobbyPage } from '../modules/lobby/LobbyPage';
 import { AuthGuard } from './guards/AuthGuard';
 
-const LobbyPage = lazy(() =>
-  import('../modules/lobby/LobbyPage').then((m) => ({ default: m.LobbyPage }))
-);
 const AboutPage = lazy(() =>
   import('../modules/about/AboutPage').then((m) => ({ default: m.AboutPage }))
 );
@@ -63,7 +61,7 @@ export const router = createBrowserRouter(
       path: '/',
       element: <AppLayout />,
       children: [
-        { index: true, element: withSuspense(<LobbyPage />) },
+        { index: true, element: <LobbyPage /> },
         { path: 'about', element: withSuspense(<AboutPage />) },
         { path: 'skills', element: withSuspense(<SkillsPage />) },
         { path: 'projects', element: withSuspense(<ProjectsPage />) },

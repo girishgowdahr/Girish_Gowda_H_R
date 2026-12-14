@@ -66,8 +66,10 @@ export const AboutPage: React.FC = () => {
         <aside style={portraitCardStyles} aria-label="Official Professional Portrait">
           <div style={portraitWrapperStyles}>
             <img
-              src={`${(import.meta.env.BASE_URL || '/').replace(/\/$/, '')}/assets/girish_portrait.jpg`}
+              src={`${(import.meta.env.BASE_URL || '/').replace(/\/$/, '')}/assets/girish_portrait.webp`}
               alt="Girish Gowda H R - Professional Portrait"
+              width={400}
+              height={500}
               style={portraitImageStyles}
             />
           </div>
