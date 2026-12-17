@@ -34,6 +34,8 @@ export interface PublicProject {
   githubUrl?: string;
   liveUrl?: string;
   demoUrl?: string;
+  screenshotUrl?: string;
+  screenshotAlt?: string;
   featured: boolean;
   sortOrder: number;
 }

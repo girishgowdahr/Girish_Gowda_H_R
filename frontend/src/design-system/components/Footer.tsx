@@ -5,7 +5,7 @@ import { NavLink } from 'react-router-dom';
 
 export const Footer: React.FC = () => {
   return (
-    <footer style={footerStyles}>
+    <footer style={footerStyles} className="portfolio-footer-with-sticky-offset">
       <div style={containerStyles}>
         <div style={brandColStyles}>
           <p style={copyrightStyles}>

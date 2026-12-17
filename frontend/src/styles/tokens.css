@@ -1,45 +1,54 @@
-:root {
+:root,
+[data-theme='dark'] {
   /* =========================================================================
-     MIDNIGHT NAVY COLOR PALETTE (Confirmed Master Prompt)
+     MIDNIGHT NAVY PALETTE (Default Dark Theme)
      ========================================================================= */
-  --bg-main: #020617;              /* Main background */
-  --bg-canvas: #020617;            /* Base canvas */
-  --bg-secondary: #0F172A;         /* Secondary section background */
-  --bg-surface: #0F172A;           /* Surface background */
-  --bg-card: #111827;              /* Card background */
-  --bg-card-hover: #1e293b;        /* Card hover elevation */
+  --bg-main: #020617;
+  --bg-canvas: #020617;
+  --bg-secondary: #0f172a;
+  --bg-surface: #0f172a;
+  --bg-card: #111827;
+  --bg-card-subtle: rgba(15, 23, 42, 0.72);
+  --bg-card-hover: #1e293b;
+  --bg-chip: rgba(255, 255, 255, 0.05);
+  --bg-header: rgba(2, 6, 23, 0.94);
+  --bg-gradient-top: #0c1322;
   --bg-overlay: rgba(2, 6, 23, 0.85);
 
-  /* Typography Colors */
-  --text-primary: #F1F5F9;         /* High-contrast off-white heading */
-  --text-secondary: #94A3B8;       /* Subtle slate body & description */
-  --text-muted: #64748B;           /* Caption & meta labels */
-  --text-inverse: #020617;         /* Contrast text on lavender/light backgrounds */
+  /* Typography Colors (>= 4.5:1 WCAG AA contrast on dark cards & canvas) */
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #94a3b8;
+  --text-inverse: #020617;
+  --text-on-accent: #020617;
 
   /* Structural Borders */
-  --border-subtle: #1E293B;        /* Primary clean borders */
-  --border-hover: #334155;         /* Interactive card hover borders */
-  --border-active: #A5B4FC;        /* Focused/active lavender borders */
+  --border-subtle: #1e293b;
+  --border-hover: #334155;
+  --border-active: #a5b4fc;
 
   /* Accents */
-  --accent-lavender: #A5B4FC;      /* Primary accent: Lavender */
-  --accent-lavender-dim: rgba(165, 180, 252, 0.12);
+  --accent-lavender: #a5b4fc;
+  --accent-lavender-hover: #c7d2fe;
+  --accent-lavender-dim: rgba(165, 180, 252, 0.14);
   --accent-lavender-glow: rgba(165, 180, 252, 0.28);
-  --accent-primary: #A5B4FC;
+  --accent-primary: #a5b4fc;
 
-  /* Optional Secondary Accents (used sparingly) */
-  --accent-blue: #38BDF8;          /* Engineering blue accent */
+  /* Secondary Accents */
+  --accent-blue: #38bdf8;
   --accent-blue-dim: rgba(56, 189, 248, 0.12);
-  --accent-orange: #F97316;        /* Warm accent */
-  --accent-orange-dim: rgba(249, 115, 22, 0.12);
-  --accent-emerald: #10B981;       /* Status indicator (live/available) */
+  --accent-orange: #fb923c;
+  --accent-orange-dim: rgba(249, 115, 22, 0.14);
+  --accent-emerald: #34d399;
+  --accent-emerald-dim: rgba(16, 185, 129, 0.12);
+  --accent-amber: #fbbf24;
+  --accent-amber-dim: rgba(245, 158, 11, 0.12);
 
-  /* Backward Compatibility Mappings */
-  --accent-cyan: #A5B4FC;
-  --accent-cyan-dim: rgba(165, 180, 252, 0.12);
+  /* Mappings */
+  --accent-cyan: #a5b4fc;
+  --accent-cyan-dim: rgba(165, 180, 252, 0.14);
   --accent-cyan-glow: rgba(165, 180, 252, 0.28);
-  --accent-purple: #A5B4FC;
-  --accent-amber: #F97316;
+  --accent-purple: #a5b4fc;
 
   /* Spacing Scale */
   --space-2xs: 0.125rem;
@@ -69,6 +78,62 @@
   --shadow-card: 0 10px 30px -10px rgba(2, 6, 23, 0.85);
   --shadow-hover: 0 16px 40px -12px rgba(2, 6, 23, 0.95);
   --shadow-glow: 0 0 25px rgba(165, 180, 252, 0.15);
+
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  /* =========================================================================
+     CLEAN LIGHT THEME (High-Contrast Daylight Slate & Indigo >= 4.5:1)
+     ========================================================================= */
+  --bg-main: #f8fafc;
+  --bg-canvas: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-subtle: #f1f5f9;
+  --bg-card-hover: #e2e8f0;
+  --bg-chip: #f1f5f9;
+  --bg-header: rgba(248, 250, 252, 0.95);
+  --bg-gradient-top: #eef2ff;
+  --bg-overlay: rgba(15, 23, 42, 0.65);
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --text-inverse: #ffffff;
+  --text-on-accent: #ffffff;
+
+  --border-subtle: #cbd5e1;
+  --border-hover: #94a3b8;
+  --border-active: #4338ca;
+
+  --accent-lavender: #4338ca;
+  --accent-lavender-hover: #3730a3;
+  --accent-lavender-dim: rgba(67, 56, 202, 0.1);
+  --accent-lavender-glow: rgba(67, 56, 202, 0.2);
+  --accent-primary: #4338ca;
+
+  --accent-blue: #0369a1;
+  --accent-blue-dim: rgba(3, 105, 161, 0.1);
+  --accent-orange: #c2410c;
+  --accent-orange-dim: rgba(194, 65, 12, 0.1);
+  --accent-emerald: #047857;
+  --accent-emerald-dim: rgba(4, 120, 87, 0.1);
+  --accent-amber: #b45309;
+  --accent-amber-dim: rgba(180, 83, 9, 0.12);
+
+  --accent-cyan: #4338ca;
+  --accent-cyan-dim: rgba(67, 56, 202, 0.1);
+  --accent-cyan-glow: rgba(67, 56, 202, 0.2);
+  --accent-purple: #4338ca;
+
+  --shadow-subtle: 0 2px 10px rgba(15, 23, 42, 0.06);
+  --shadow-card: 0 8px 24px -8px rgba(15, 23, 42, 0.1);
+  --shadow-hover: 0 14px 32px -10px rgba(15, 23, 42, 0.15);
+  --shadow-glow: 0 0 20px rgba(67, 56, 202, 0.12);
+
+  color-scheme: light;
 }
 
 /* Reduced Motion Override */

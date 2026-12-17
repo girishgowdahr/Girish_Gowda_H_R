@@ -107,70 +107,91 @@ export const ProjectsPage: React.FC = () => {
       </div>
 
       <div style={gridStyles}>
-        {filteredProjects.map((project) => (
-          <article
-            key={project.slug}
-            style={cardStyles}
-            aria-labelledby={`project-${project.slug}-title`}
-          >
-            <div style={cardHeaderStyles}>
-              <div style={headerTopStyles}>
-                <span style={categoryBadgeStyles}>{project.category}</span>
-                {project.featured && (
-                  <span style={featuredBadgeStyles}>
-                    <Star size={12} fill="#f59e0b" color="#f59e0b" />
-                    <span>Featured System</span>
-                  </span>
-                )}
+        {filteredProjects.map((project) => {
+          const liveDemoUrl = project.liveUrl || project.demoUrl;
+          const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+          const screenshotSrc = project.screenshotUrl
+            ? `${base}${project.screenshotUrl.startsWith('/') ? '' : '/'}${project.screenshotUrl}`
+            : null;
+          return (
+            <article
+              key={project.slug}
+              style={cardStyles}
+              aria-labelledby={`project-${project.slug}-title`}
+            >
+              {screenshotSrc && (
+                <div style={screenshotWrapperStyles}>
+                  <img
+                    src={screenshotSrc}
+                    alt={project.screenshotAlt || `${project.title} preview screenshot`}
+                    width={800}
+                    height={450}
+                    loading="lazy"
+                    decoding="async"
+                    style={screenshotImgStyles}
+                  />
+                </div>
+              )}
+
+              <div style={cardHeaderStyles}>
+                <div style={headerTopStyles}>
+                  <span style={categoryBadgeStyles}>{project.category}</span>
+                  {project.featured && (
+                    <span style={featuredBadgeStyles}>
+                      <Star size={12} fill="var(--accent-amber)" color="var(--accent-amber)" />
+                      <span>Featured System</span>
+                    </span>
+                  )}
+                </div>
+
+                <h2 id={`project-${project.slug}-title`} style={projectTitleStyles}>
+                  {project.title}
+                </h2>
+                <p style={taglineStyles}>{project.tagline}</p>
               </div>
 
-              <h2 id={`project-${project.slug}-title`} style={projectTitleStyles}>
-                {project.title}
-              </h2>
-              <p style={taglineStyles}>{project.tagline}</p>
-            </div>
+              <p style={descriptionStyles}>{project.description}</p>
 
-            <p style={descriptionStyles}>{project.description}</p>
+              <div style={techContainerStyles}>
+                {project.technologies.map((tech) => (
+                  <span key={tech} style={techBadgeStyles}>
+                    {tech}
+                  </span>
+                ))}
+              </div>
 
-            <div style={techContainerStyles}>
-              {project.technologies.map((tech) => (
-                <span key={tech} style={techBadgeStyles}>
-                  {tech}
-                </span>
-              ))}
-            </div>
+              <div style={actionRowStyles}>
+                {project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={linkButtonStyles}
+                    aria-label={`GitHub source code for ${project.title}`}
+                  >
+                    <GithubIcon size={15} />
+                    <span>GitHub</span>
+                    <ExternalLink size={12} />
+                  </a>
+                )}
 
-            <div style={actionRowStyles}>
-              {project.githubUrl && (
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={linkButtonStyles}
-                  aria-label={`Source code for ${project.title} on GitHub`}
-                >
-                  <GithubIcon size={15} />
-                  <span>Source Code</span>
-                  <ExternalLink size={12} />
-                </a>
-              )}
-
-              {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={primaryLinkButtonStyles}
-                  aria-label={`Open Live Demo for ${project.title}`}
-                >
-                  <FolderGit2 size={15} />
-                  <span>Live Demo</span>
-                  <ExternalLink size={12} />
-                </a>
-              )}
-            </div>
-          </article>
-        ))}
+                {liveDemoUrl && (
+                  <a
+                    href={liveDemoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={primaryLinkButtonStyles}
+                    aria-label={`Open Live Demo for ${project.title}`}
+                  >
+                    <FolderGit2 size={15} />
+                    <span>Live Demo</span>
+                    <ExternalLink size={12} />
+                  </a>
+                )}
+              </div>
+            </article>
+          );
+        })}
       </div>
     </div>
   );
@@ -238,12 +259,13 @@ const filterChipsStyles: React.CSSProperties = {
 };
 
 const filterChipStyles: React.CSSProperties = {
-  padding: '0.4rem 0.85rem',
+  minHeight: '40px',
+  padding: '0.45rem 0.9rem',
   borderRadius: '9999px',
-  backgroundColor: 'rgba(255, 255, 255, 0.04)',
+  backgroundColor: 'var(--bg-chip)',
   border: '1px solid var(--border-subtle)',
   color: 'var(--text-secondary)',
-  fontSize: '0.8rem',
+  fontSize: '0.82rem',
   fontWeight: 600,
   cursor: 'pointer',
   transition: 'all 0.15s ease',
@@ -251,7 +273,7 @@ const filterChipStyles: React.CSSProperties = {
 
 const activeChipStyles: React.CSSProperties = {
   backgroundColor: 'var(--accent-primary)',
-  color: '#020617',
+  color: 'var(--text-on-accent)',
   borderColor: 'var(--accent-primary)',
 };
 
@@ -290,12 +312,12 @@ const categoryBadgeStyles: React.CSSProperties = {
   fontSize: '0.7rem',
   fontWeight: 700,
   color: 'var(--accent-primary)',
-  backgroundColor: 'rgba(165, 180, 252, 0.08)',
+  backgroundColor: 'var(--accent-lavender-dim)',
   padding: '0.2rem 0.5rem',
   borderRadius: '4px',
   textTransform: 'uppercase',
   letterSpacing: '0.05em',
-  border: '1px solid rgba(165, 180, 252, 0.2)',
+  border: '1px solid var(--border-subtle)',
 };
 
 const featuredBadgeStyles: React.CSSProperties = {
@@ -303,11 +325,28 @@ const featuredBadgeStyles: React.CSSProperties = {
   alignItems: 'center',
   gap: '0.25rem',
   fontSize: '0.7rem',
-  color: '#f59e0b',
-  backgroundColor: 'rgba(245, 158, 11, 0.1)',
+  color: 'var(--accent-amber)',
+  backgroundColor: 'var(--accent-amber-dim)',
   padding: '0.2rem 0.5rem',
   borderRadius: '4px',
   fontWeight: 600,
+};
+
+const screenshotWrapperStyles: React.CSSProperties = {
+  width: '100%',
+  aspectRatio: '16 / 9',
+  borderRadius: '8px',
+  overflow: 'hidden',
+  backgroundColor: 'var(--bg-card-subtle)',
+  border: '1px solid var(--border-subtle)',
+};
+
+const screenshotImgStyles: React.CSSProperties = {
+  width: '100%',
+  height: '100%',
+  objectFit: 'cover',
+  objectPosition: 'top center',
+  display: 'block',
 };
 
 const projectTitleStyles: React.CSSProperties = {
@@ -324,19 +363,23 @@ const taglineStyles: React.CSSProperties = {
 const descriptionStyles: React.CSSProperties = {
   fontSize: '0.9rem',
   color: 'var(--text-secondary)',
-  lineHeight: 1.6,
-  flexGrow: 1,
+  lineHeight: 1.55,
+  display: '-webkit-box',
+  WebkitLineClamp: 2,
+  WebkitBoxOrient: 'vertical',
+  overflow: 'hidden',
 };
 
 const techContainerStyles: React.CSSProperties = {
   display: 'flex',
   flexWrap: 'wrap',
   gap: '0.4rem',
+  marginTop: 'auto',
 };
 
 const techBadgeStyles: React.CSSProperties = {
   fontSize: '0.75rem',
-  backgroundColor: 'rgba(255, 255, 255, 0.05)',
+  backgroundColor: 'var(--bg-chip)',
   border: '1px solid var(--border-subtle)',
   color: 'var(--text-primary)',
   padding: '0.2rem 0.5rem',
@@ -346,6 +389,7 @@ const techBadgeStyles: React.CSSProperties = {
 
 const actionRowStyles: React.CSSProperties = {
   display: 'flex',
+  flexWrap: 'wrap',
   alignItems: 'center',
   gap: '0.75rem',
   borderTop: '1px solid var(--border-subtle)',
@@ -356,11 +400,12 @@ const linkButtonStyles: React.CSSProperties = {
   display: 'inline-flex',
   alignItems: 'center',
   gap: '0.4rem',
+  minHeight: '38px',
   fontSize: '0.85rem',
-  color: 'var(--text-secondary)',
-  backgroundColor: 'rgba(255, 255, 255, 0.03)',
+  color: 'var(--text-primary)',
+  backgroundColor: 'var(--bg-chip)',
   border: '1px solid var(--border-subtle)',
-  padding: '0.45rem 0.8rem',
+  padding: '0.45rem 0.85rem',
   borderRadius: '8px',
   textDecoration: 'none',
   fontWeight: 600,
@@ -371,8 +416,9 @@ const primaryLinkButtonStyles: React.CSSProperties = {
   display: 'inline-flex',
   alignItems: 'center',
   gap: '0.4rem',
+  minHeight: '38px',
   fontSize: '0.85rem',
-  color: '#020617',
+  color: 'var(--text-on-accent)',
   backgroundColor: 'var(--accent-primary)',
   padding: '0.45rem 0.85rem',
   borderRadius: '8px',
@@ -396,8 +442,7 @@ const operativeHeroStyles: React.CSSProperties = {
   backgroundColor: 'var(--bg-card)',
   borderRadius: '12px',
   border: '1px solid var(--border-subtle)',
-  background: 'linear-gradient(135deg, rgba(165, 180, 252, 0.04) 0%, rgba(17, 24, 39, 0.95) 100%)',
-  boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4), 0 0 24px rgba(165, 180, 252, 0.06)',
+  boxShadow: 'var(--shadow-card)',
 };
 
 const operativeHeroContentStyles: React.CSSProperties = {

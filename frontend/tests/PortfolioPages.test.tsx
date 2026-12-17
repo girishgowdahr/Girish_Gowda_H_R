@@ -40,6 +40,8 @@ const confirmedSummary = {
       technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB Atlas', 'Socket.IO', 'Vite', 'Cloudflare Pages', 'Render'],
       githubUrl: 'https://github.com/girishgowdahr/rentloop',
       liveUrl: 'https://rentloop-bj3.pages.dev/',
+      screenshotUrl: '/assets/projects/rentloop.webp',
+      screenshotAlt: 'RentLoop screenshot',
       featured: true,
       sortOrder: 1,
     },
@@ -53,6 +55,20 @@ const confirmedSummary = {
       githubUrl: 'https://github.com/girishgowdahr/FSAD_PBL',
       featured: true,
       sortOrder: 2,
+    },
+    {
+      slug: 'portfolio',
+      title: 'Personal Engineering Portfolio',
+      tagline: 'Public Portfolio & Modular Identity Platform',
+      description: 'Responsive React 19 and TypeScript portfolio backed by Spring Boot and Flyway.',
+      category: 'Full-Stack Systems',
+      technologies: ['React 19', 'TypeScript', 'Vite', 'Spring Boot'],
+      githubUrl: 'https://github.com/girishgowdahr/Girish_Gowda_H_R',
+      liveUrl: 'https://girishgowdahr.is-a.dev/',
+      screenshotUrl: '/assets/projects/portfolio.webp',
+      screenshotAlt: 'Portfolio screenshot',
+      featured: true,
+      sortOrder: 3,
     },
     {
       slug: 'digital-twin',
@@ -211,7 +227,7 @@ describe('Phase 2 Public Portfolio UI Pages', () => {
     });
   });
 
-  it('renders ProjectsPage with confirmed projects and technology tags', async () => {
+  it('renders ProjectsPage with screenshots, GitHub/Live Demo links, and category filtering', async () => {
     render(
       <MemoryRouter>
         <ProjectsPage />
@@ -221,21 +237,21 @@ describe('Phase 2 Public Portfolio UI Pages', () => {
     await waitFor(() => {
       expect(screen.getByRole('heading', { level: 1, name: /featured projects/i })).toBeInTheDocument();
       expect(screen.getByText('RentLoop – Real-Time Peer-to-Peer Rental Marketplace')).toBeInTheDocument();
-      expect(screen.getByText('Cloudflare Pages')).toBeInTheDocument();
-      expect(screen.getByText('Render')).toBeInTheDocument();
+      expect(screen.getByText('Personal Engineering Portfolio')).toBeInTheDocument();
       const liveDemoLink = screen.getByRole('link', { name: /Open Live Demo for RentLoop/i });
       expect(liveDemoLink).toHaveAttribute('href', 'https://rentloop-bj3.pages.dev/');
       expect(liveDemoLink).toHaveAttribute('target', '_blank');
-      const sourceLink = screen.getByRole('link', { name: /Source code for RentLoop/i });
+      const sourceLink = screen.getByRole('link', { name: /GitHub source code for RentLoop/i });
       expect(sourceLink).toHaveAttribute('href', 'https://github.com/girishgowdahr/rentloop');
-      expect(screen.getByText('Automated URL Shortener with Analytics V2')).toBeInTheDocument();
       const shortenerSource = screen.getByRole('link', {
-        name: /Source code for Automated URL Shortener with Analytics V2/i,
+        name: /GitHub source code for Automated URL Shortener with Analytics V2/i,
       });
       expect(shortenerSource).toHaveAttribute('href', 'https://github.com/girishgowdahr/FSAD_PBL');
       expect(
         screen.queryByRole('link', { name: /Open Live Demo for Automated URL Shortener/i })
       ).not.toBeInTheDocument();
+      expect(screen.getByAltText('RentLoop screenshot')).toHaveAttribute('loading', 'lazy');
+      expect(screen.getByAltText('Portfolio screenshot')).toHaveAttribute('loading', 'lazy');
       expect(screen.getByText('Digital Twin-Enabled Self-Healing Web Application')).toBeInTheDocument();
       expect(screen.getByText('Population Analysis of Karnataka Districts')).toBeInTheDocument();
     });

@@ -256,7 +256,7 @@ const primaryActionButtonStyles: React.CSSProperties = {
   gap: '0.45rem',
   padding: '0.5rem 0.95rem',
   backgroundColor: 'var(--accent-cyan)',
-  color: '#020617',
+  color: 'var(--text-on-accent)',
   fontWeight: 700,
   fontSize: '0.85rem',
   borderRadius: '6px',

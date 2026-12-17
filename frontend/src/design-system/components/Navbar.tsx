@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { Shield, Download, Code2, Menu, X } from 'lucide-react';
+import { Shield, Download, Code2, Menu, X, Sun, Moon } from 'lucide-react';
 
 const NAV_ITEMS = [
   { to: '/about', label: 'About' },
@@ -10,9 +10,31 @@ const NAV_ITEMS = [
   { to: '/experience', label: 'Experience' },
 ];
 
+type ThemeMode = 'dark' | 'light';
+
+const getInitialTheme = (): ThemeMode => {
+  try {
+    const saved = window.localStorage.getItem('portfolio_theme');
+    if (saved === 'light' || saved === 'dark') return saved;
+  } catch {
+    // Ignore storage access failures
+  }
+  return 'dark';
+};
+
 export const Navbar: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const location = useLocation();
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      window.localStorage.setItem('portfolio_theme', theme);
+    } catch {
+      // Ignore storage write failures
+    }
+  }, [theme]);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -26,6 +48,10 @@ export const Navbar: React.FC = () => {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
 
   return (
     <header style={headerStyles}>
@@ -57,8 +83,18 @@ export const Navbar: React.FC = () => {
           </ul>
         </nav>
 
-        {/* Right Action Buttons & Mobile Menu Toggle */}
+        {/* Right Action Buttons, Theme Switcher & Mobile Menu Toggle */}
         <div style={rightActionsStyles}>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            style={themeButtonStyles}
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+          >
+            {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+          </button>
+
           <a
             href={`${(import.meta.env.BASE_URL || '/').replace(/\/$/, '')}/resume/Girish_Gowda_H_R_Resume.pdf`}
             download="Girish_Gowda_H_R_Resume.pdf"
@@ -129,7 +165,7 @@ const headerStyles: React.CSSProperties = {
   position: 'sticky',
   top: 0,
   zIndex: 100,
-  backgroundColor: 'rgba(2, 6, 23, 0.92)',
+  backgroundColor: 'var(--bg-header)',
   backdropFilter: 'blur(16px)',
   WebkitBackdropFilter: 'blur(16px)',
   borderBottom: '1px solid var(--border-subtle)',
@@ -153,7 +189,7 @@ const logoBadgeStyles: React.CSSProperties = {
   flexShrink: 0,
   borderRadius: 'var(--radius-sm)',
   background: 'var(--accent-lavender-dim)',
-  border: '1px solid rgba(165, 180, 252, 0.25)',
+  border: '1px solid var(--border-subtle)',
 };
 
 const logoTextColStyles: React.CSSProperties = {
@@ -201,11 +237,25 @@ const navLinkStyles = (isActive: boolean): React.CSSProperties => ({
   fontWeight: 500,
   color: isActive ? 'var(--accent-lavender)' : 'var(--text-secondary)',
   backgroundColor: isActive ? 'var(--accent-lavender-dim)' : 'transparent',
-  border: isActive ? '1px solid rgba(165, 180, 252, 0.28)' : '1px solid transparent',
+  border: isActive ? '1px solid var(--border-active)' : '1px solid transparent',
   borderRadius: 'var(--radius-sm)',
   textDecoration: 'none',
   transition: 'all var(--transition-fast)',
 });
+
+const themeButtonStyles: React.CSSProperties = {
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  width: '36px',
+  height: '36px',
+  borderRadius: 'var(--radius-sm)',
+  backgroundColor: 'var(--bg-card)',
+  border: '1px solid var(--border-subtle)',
+  color: 'var(--text-primary)',
+  cursor: 'pointer',
+  transition: 'all var(--transition-fast)',
+};
 
 const resumeButtonStyles: React.CSSProperties = {
   display: 'inline-flex',
@@ -216,7 +266,7 @@ const resumeButtonStyles: React.CSSProperties = {
   padding: '0.42rem 0.75rem',
   borderRadius: 'var(--radius-sm)',
   backgroundColor: 'var(--accent-lavender-dim)',
-  border: '1px solid rgba(165, 180, 252, 0.35)',
+  border: '1px solid var(--border-active)',
   color: 'var(--accent-lavender)',
   textDecoration: 'none',
   transition: 'all var(--transition-fast)',
@@ -225,7 +275,7 @@ const resumeButtonStyles: React.CSSProperties = {
 const rightActionsStyles: React.CSSProperties = {
   display: 'flex',
   alignItems: 'center',
-  gap: '0.55rem',
+  gap: '0.5rem',
   flexShrink: 0,
 };
 
@@ -239,7 +289,7 @@ const systemBadgeStyles = (isActive: boolean): React.CSSProperties => ({
   padding: '0.42rem 0.65rem',
   borderRadius: 'var(--radius-sm)',
   background: isActive ? 'var(--accent-lavender-dim)' : 'var(--bg-card)',
-  border: isActive ? '1px solid rgba(165, 180, 252, 0.35)' : '1px solid var(--border-subtle)',
+  border: isActive ? '1px solid var(--border-active)' : '1px solid var(--border-subtle)',
   color: isActive ? 'var(--accent-lavender)' : 'var(--text-secondary)',
   textDecoration: 'none',
   cursor: 'pointer',

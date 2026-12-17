@@ -254,7 +254,7 @@ const badgeColumnStyles: React.CSSProperties = {
 const currentBadgeStyles: React.CSSProperties = {
   fontSize: '0.7rem',
   fontWeight: 700,
-  color: '#020617',
+  color: 'var(--text-on-accent)',
   backgroundColor: 'var(--accent-primary)',
   padding: '0.2rem 0.55rem',
   borderRadius: '4px',
@@ -266,7 +266,7 @@ const pastBadgeStyles: React.CSSProperties = {
   fontSize: '0.7rem',
   fontWeight: 600,
   color: 'var(--text-muted)',
-  backgroundColor: 'rgba(255, 255, 255, 0.05)',
+  backgroundColor: 'var(--bg-chip)',
   padding: '0.2rem 0.5rem',
   borderRadius: '4px',
 };
@@ -336,7 +336,7 @@ const techRowStyles: React.CSSProperties = {
 
 const techBadgeStyles: React.CSSProperties = {
   fontSize: '0.75rem',
-  backgroundColor: 'rgba(255, 255, 255, 0.04)',
+  backgroundColor: 'var(--bg-chip)',
   border: '1px solid var(--border-subtle)',
   color: 'var(--text-secondary)',
   padding: '0.2rem 0.5rem',

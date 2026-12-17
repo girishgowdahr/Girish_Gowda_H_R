@@ -173,7 +173,7 @@ const filterBarStyles: React.CSSProperties = {
 const filterButtonStyles: React.CSSProperties = {
   padding: '0.5rem 1rem',
   borderRadius: '9999px',
-  backgroundColor: 'rgba(255, 255, 255, 0.04)',
+  backgroundColor: 'var(--bg-chip)',
   border: '1px solid var(--border-subtle)',
   color: 'var(--text-secondary)',
   fontSize: '0.85rem',
@@ -184,7 +184,7 @@ const filterButtonStyles: React.CSSProperties = {
 
 const activeFilterButtonStyles: React.CSSProperties = {
   backgroundColor: 'var(--accent-primary)',
-  color: '#020617',
+  color: 'var(--text-on-accent)',
   borderColor: 'var(--accent-primary)',
 };
 
@@ -221,7 +221,7 @@ const categoryTitleStyles: React.CSSProperties = {
 const itemCountBadgeStyles: React.CSSProperties = {
   fontSize: '0.75rem',
   color: 'var(--text-muted)',
-  backgroundColor: 'rgba(255, 255, 255, 0.05)',
+  backgroundColor: 'var(--bg-chip)',
   padding: '0.2rem 0.6rem',
   borderRadius: '4px',
 };
@@ -265,15 +265,15 @@ const proficiencyBadgeStyles: React.CSSProperties = {
   fontSize: '0.7rem',
   padding: '0.15rem 0.45rem',
   borderRadius: '4px',
-  backgroundColor: 'rgba(255, 255, 255, 0.06)',
+  backgroundColor: 'var(--bg-chip)',
   color: 'var(--text-secondary)',
   fontWeight: 600,
 };
 
 const advancedBadgeStyles: React.CSSProperties = {
-  backgroundColor: 'rgba(165, 180, 252, 0.12)',
+  backgroundColor: 'var(--accent-lavender-dim)',
   color: 'var(--accent-primary)',
-  border: '1px solid rgba(165, 180, 252, 0.25)',
+  border: '1px solid var(--border-active)',
 };
 
 const skillMetaRowStyles: React.CSSProperties = {
@@ -294,7 +294,7 @@ const featuredFlagStyles: React.CSSProperties = {
   display: 'inline-flex',
   alignItems: 'center',
   gap: '0.2rem',
-  color: '#f59e0b',
+  color: 'var(--accent-amber)',
   fontWeight: 600,
   fontSize: '0.75rem',
 };

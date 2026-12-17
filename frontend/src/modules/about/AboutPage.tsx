@@ -320,7 +320,7 @@ const primaryButtonStyles: React.CSSProperties = {
   gap: '0.5rem',
   padding: '0.65rem 1.25rem',
   backgroundColor: 'var(--accent-primary)',
-  color: '#020617',
+  color: 'var(--text-on-accent)',
   fontWeight: 700,
   fontSize: '0.9rem',
   borderRadius: '8px',

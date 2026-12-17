@@ -91,6 +91,8 @@
       "technologies": ["React.js", "Node.js", "Express.js", "MongoDB Atlas", "Socket.IO", "Vite", "Cloudflare Pages", "Render"],
       "githubUrl": "https://github.com/girishgowdahr/rentloop",
       "liveUrl": "https://rentloop-bj3.pages.dev/",
+      "screenshotUrl": "/assets/projects/rentloop.webp",
+      "screenshotAlt": "RentLoop real-time peer-to-peer rental marketplace screenshot",
       "featured": true,
       "sortOrder": 1
     },
@@ -106,6 +108,20 @@
       "sortOrder": 2
     },
     {
+      "slug": "portfolio",
+      "title": "Personal Engineering Portfolio",
+      "tagline": "Public Portfolio & Modular Identity Platform",
+      "description": "Responsive React 19 and TypeScript portfolio backed by Spring Boot 3.4, PostgreSQL, Flyway migrations, cached static JSON delivery, and automated accessibility checks.",
+      "category": "Full-Stack Systems",
+      "technologies": ["React 19", "TypeScript", "Vite", "Spring Boot", "Java 21", "PostgreSQL", "Flyway", "Cloudflare Pages"],
+      "githubUrl": "https://github.com/girishgowdahr/Girish_Gowda_H_R",
+      "liveUrl": "https://girishgowdahr.is-a.dev/",
+      "screenshotUrl": "/assets/projects/portfolio.webp",
+      "screenshotAlt": "Girish Gowda H R engineering portfolio homepage screenshot",
+      "featured": true,
+      "sortOrder": 3
+    },
+    {
       "slug": "digital-twin",
       "title": "Digital Twin-Enabled Self-Healing Web Application",
       "tagline": "Team Project (3 members)",
@@ -113,7 +129,7 @@
       "category": "Software Engineering",
       "technologies": ["Java", "Servlet", "HTML", "CSS", "SQL"],
       "featured": true,
-      "sortOrder": 3
+      "sortOrder": 4
     },
     {
       "slug": "population",
@@ -123,7 +139,7 @@
       "category": "Software Engineering",
       "technologies": ["C", "File handling", "CLI"],
       "featured": false,
-      "sortOrder": 4
+      "sortOrder": 5
     }
   ],
   "experience": [],

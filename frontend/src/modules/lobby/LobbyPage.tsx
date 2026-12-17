@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
+  ArrowUp,
   CheckCircle2,
   Code2,
   Database,
@@ -21,6 +22,15 @@ import { PublicPortfolioSummary } from '../../core/api/types';
 export const LobbyPage: React.FC = () => {
   const [summary, setSummary] = useState<PublicPortfolioSummary | null>(null);
   const [loading, setLoading] = useState(true);
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShowBackToTop(window.scrollY > 280);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     let mounted = true;
@@ -392,6 +402,49 @@ export const LobbyPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Mobile Sticky "Hire me" Bar */}
+      <aside className="portfolio-mobile-hire-bar" aria-label="Quick Hire Actions">
+        <span style={hireBarLabelStyles}>Hire me</span>
+        <div style={hireBarActionsStyles}>
+          <a
+            href={`mailto:${profile?.email || 'girishgowdahr.mca25@rvce.edu.in'}`}
+            style={hireSecondaryBtnStyles}
+          >
+            <Mail size={14} />
+            <span>Email</span>
+          </a>
+          <a
+            href={`${baseUrl}/resume/Girish_Gowda_H_R_Resume.pdf`}
+            download="Girish_Gowda_H_R_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={hirePrimaryBtnStyles}
+            aria-label="Resume PDF (Hire me bar)"
+          >
+            <Download size={14} />
+            <span>Resume</span>
+          </a>
+        </div>
+      </aside>
+
+      {/* Back to Top Button */}
+      {showBackToTop && (
+        <button
+          type="button"
+          className="portfolio-back-to-top"
+          aria-label="Back to top"
+          onClick={() => {
+            const prefersReduced =
+              typeof window.matchMedia === 'function' &&
+              window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+          }}
+        >
+          <ArrowUp size={15} />
+          <span>Back to top</span>
+        </button>
+      )}
     </div>
   );
 };
@@ -488,14 +541,56 @@ const primaryButtonStyles: React.CSSProperties = {
   padding: '0.75rem 1.4rem',
   fontSize: '0.9rem',
   fontWeight: 600,
-  color: '#020617',
+  color: 'var(--text-on-accent)',
   backgroundColor: 'var(--accent-lavender)',
   border: '1px solid var(--accent-lavender)',
   borderRadius: 'var(--radius-sm)',
   textDecoration: 'none',
   transition: 'transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast)',
-  boxShadow: '0 4px 14px rgba(165, 180, 252, 0.25)',
+  boxShadow: 'var(--shadow-subtle)',
   cursor: 'pointer',
+};
+
+const hireBarLabelStyles: React.CSSProperties = {
+  fontSize: '0.85rem',
+  fontWeight: 700,
+  color: 'var(--text-primary)',
+  whiteSpace: 'nowrap',
+};
+
+const hireBarActionsStyles: React.CSSProperties = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: '0.5rem',
+};
+
+const hirePrimaryBtnStyles: React.CSSProperties = {
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: '0.35rem',
+  minHeight: '40px',
+  padding: '0.45rem 0.9rem',
+  borderRadius: 'var(--radius-sm)',
+  backgroundColor: 'var(--accent-lavender)',
+  color: 'var(--text-on-accent)',
+  fontSize: '0.825rem',
+  fontWeight: 700,
+  textDecoration: 'none',
+};
+
+const hireSecondaryBtnStyles: React.CSSProperties = {
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: '0.35rem',
+  minHeight: '40px',
+  padding: '0.45rem 0.9rem',
+  borderRadius: 'var(--radius-sm)',
+  backgroundColor: 'var(--bg-card)',
+  border: '1px solid var(--border-subtle)',
+  color: 'var(--text-primary)',
+  fontSize: '0.825rem',
+  fontWeight: 600,
+  textDecoration: 'none',
 };
 
 const secondaryButtonStyles: React.CSSProperties = {
