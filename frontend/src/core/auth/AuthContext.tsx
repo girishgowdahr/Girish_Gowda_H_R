@@ -100,7 +100,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setSetupRequired(false);
       setUser({
         id: 'owner-local',
-        email: 'girishgowdahr07@gmail.com',
+        email: '',
         displayName: 'Girish Gowda H R',
         role: 'OWNER',
       });
@@ -171,7 +171,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setIsAuthenticated(true);
         setUser({
           id: 'owner-local',
-          email: 'girishgowdahr07@gmail.com',
+          email: '',
           displayName: 'Girish Gowda H R',
           role: 'OWNER',
         });
@@ -219,7 +219,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setSetupRequired(false);
       setUser({
         id: 'owner-local',
-        email: 'girishgowdahr07@gmail.com',
+        email: '',
         displayName: 'Girish Gowda H R',
         role: 'OWNER',
       });

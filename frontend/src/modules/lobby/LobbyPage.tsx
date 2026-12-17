@@ -125,12 +125,12 @@ export const LobbyPage: React.FC = () => {
             </span>
             <span style={metaDividerStyles}>•</span>
             <a
-              href={`mailto:${profile?.email || 'girishgowdahr.mca25@rvce.edu.in'}`}
+              href={`mailto:${profile?.email || 'girishgowda0428@gmail.com'}`}
               style={metaLinkStyles}
               title="Send email to Girish Gowda H R"
             >
               <Mail size={14} color="var(--accent-lavender)" />
-              <span>{profile?.email || 'girishgowdahr.mca25@rvce.edu.in'}</span>
+              <span>{profile?.email || 'girishgowda0428@gmail.com'}</span>
             </a>
             <span style={metaDividerStyles}>•</span>
             <a
@@ -374,7 +374,7 @@ export const LobbyPage: React.FC = () => {
           </p>
           <div style={contactActionsRowStyles}>
             <a
-              href={`mailto:${profile?.email || 'girishgowdahr.mca25@rvce.edu.in'}`}
+              href={`mailto:${profile?.email || 'girishgowda0428@gmail.com'}`}
               style={primaryButtonStyles}
             >
               <Mail size={16} />
@@ -408,7 +408,7 @@ export const LobbyPage: React.FC = () => {
         <span style={hireBarLabelStyles}>Hire me</span>
         <div style={hireBarActionsStyles}>
           <a
-            href={`mailto:${profile?.email || 'girishgowdahr.mca25@rvce.edu.in'}`}
+            href={`mailto:${profile?.email || 'girishgowda0428@gmail.com'}`}
             style={hireSecondaryBtnStyles}
           >
             <Mail size={14} />

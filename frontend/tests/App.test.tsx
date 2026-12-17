@@ -6,6 +6,7 @@ import publicContentJson from '../public/public-content.json';
 import indexHtmlRaw from '../index.html?raw';
 import robotsTxtRaw from '../public/robots.txt?raw';
 import sitemapXmlRaw from '../public/sitemap.xml?raw';
+import headersRaw from '../public/_headers?raw';
 import axe from 'axe-core';
 
 describe('Frontend Skeleton, Content Sync, SEO & Theme Accessibility', () => {
@@ -119,6 +120,13 @@ describe('Frontend Skeleton, Content Sync, SEO & Theme Accessibility', () => {
     expect(indexHtmlRaw).toContain('<meta property="og:image:height" content="630" />');
     expect(indexHtmlRaw).toContain('"@type": "Person"');
     expect(indexHtmlRaw).toContain('"url": "https://girishgowdahr.is-a.dev/"');
+    expect(indexHtmlRaw).toContain('"email": "girishgowda0428@gmail.com"');
+    expect(indexHtmlRaw).not.toContain('mailto:girishgowda');
+    expect(indexHtmlRaw).not.toContain('frame-ancestors');
+    expect(headersRaw).toContain('X-Frame-Options: DENY');
+    expect(headersRaw).toContain("Content-Security-Policy: frame-ancestors 'none'");
+    expect(headersRaw).toContain('X-Content-Type-Options: nosniff');
+    expect(headersRaw).toContain('Referrer-Policy: strict-origin-when-cross-origin');
     expect(robotsTxtRaw).toContain('Sitemap: https://girishgowdahr.is-a.dev/sitemap.xml');
     expect(sitemapXmlRaw).toContain('<loc>https://girishgowdahr.is-a.dev/</loc>');
     expect(sitemapXmlRaw).not.toContain('github.io');

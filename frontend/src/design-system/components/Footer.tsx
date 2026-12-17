@@ -29,7 +29,7 @@ export const Footer: React.FC = () => {
           </a>
 
           <a
-            href="mailto:girishgowdahr.mca25@rvce.edu.in"
+            href="mailto:girishgowda0428@gmail.com"
             style={linkStyles}
             aria-label="Email Girish Gowda H R"
           >
