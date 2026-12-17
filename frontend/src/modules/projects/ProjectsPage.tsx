@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Layers, FolderGit2, ExternalLink, Star, Filter, Terminal } from 'lucide-react';
+import { Layers, FolderGit2, ExternalLink, Star, Filter, Terminal, BookOpen } from 'lucide-react';
 import { GithubIcon } from '../../design-system/components/SocialIcons';
 import { getProjects } from '../../core/api/portfolioApi';
 import { PublicProject } from '../../core/api/types';
+import { hasLiveDemo, sortLiveFirst } from '../../core/utils/projectOrder';
 
 export const ProjectsPage: React.FC = () => {
   const [projects, setProjects] = useState<PublicProject[]>([]);
@@ -14,7 +15,7 @@ export const ProjectsPage: React.FC = () => {
     getProjects()
       .then((data) => {
         if (mounted) {
-          setProjects(data);
+          setProjects(sortLiveFirst(data));
           setLoading(false);
         }
       })
@@ -37,9 +38,18 @@ export const ProjectsPage: React.FC = () => {
     );
   }
 
-  const categories = ['All', ...Array.from(new Set(projects.map((p) => p.category)))];
+  const LIVE_FILTER = 'Live Demos';
+  const categories = [
+    'All',
+    ...(projects.some(hasLiveDemo) ? [LIVE_FILTER] : []),
+    ...Array.from(new Set(projects.map((p) => p.category))),
+  ];
   const filteredProjects =
-    activeCategory === 'All' ? projects : projects.filter((p) => p.category === activeCategory);
+    activeCategory === 'All'
+      ? projects
+      : activeCategory === LIVE_FILTER
+        ? projects.filter(hasLiveDemo)
+        : projects.filter((p) => p.category === activeCategory);
 
   return (
     <div style={containerStyles}>
@@ -171,6 +181,20 @@ export const ProjectsPage: React.FC = () => {
                   >
                     <GithubIcon size={15} />
                     <span>GitHub</span>
+                    <ExternalLink size={12} />
+                  </a>
+                )}
+
+                {project.paperUrl && (
+                  <a
+                    href={project.paperUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={linkButtonStyles}
+                    aria-label={`Research paper for ${project.title}`}
+                  >
+                    <BookOpen size={15} />
+                    <span>Paper</span>
                     <ExternalLink size={12} />
                   </a>
                 )}

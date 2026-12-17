@@ -122,6 +122,40 @@
       "sortOrder": 3
     },
     {
+      "slug": "forestguard-ai",
+      "title": "ForestGuard AI: Wildfire & Smoke Detection System",
+      "tagline": "Published in JOIREM, Vol. 04, Issue 12",
+      "description": "Dual-model wildfire and smoke detection prototype. Android camera frames stream over WebSocket to YOLO11n and a MobileNetV2 (ONNX) model, combined by rule-based fusion, with a React control-room dashboard and audio siren alerts.",
+      "category": "AI & Computer Vision",
+      "technologies": ["Python", "FastAPI", "YOLO11n", "MobileNetV2 (ONNX)", "OpenCV", "SQLite", "React 18", "Vite", "Recharts", "WebSockets"],
+      "githubUrl": "https://github.com/girishgowdahr/DeepLearning_EL",
+      "paperUrl": "https://doi.org/10.5281/zenodo.24739838",
+      "featured": true,
+      "sortOrder": 4
+    },
+    {
+      "slug": "vigillive-monitor",
+      "title": "VigilLive Monitor: Multi-Camera Surveillance Dashboard",
+      "tagline": "Internship Project",
+      "description": "Self-hosted multi-camera surveillance dashboard. Per-camera capture threads ingest RTSP/HTTP streams into MJPEG grids, with segmented MP4 recording through ffmpeg, retention protection and HTTP 206 playback.",
+      "category": "Full-Stack Systems",
+      "technologies": ["Python", "FastAPI", "SQLModel", "SQLite", "OpenCV", "FFmpeg", "React 18", "TypeScript", "Vite", "Tailwind CSS", "WebSockets", "Docker"],
+      "githubUrl": "https://github.com/girishgowdahr/CCTV_internship",
+      "featured": false,
+      "sortOrder": 5
+    },
+    {
+      "slug": "electrical-infrastructure-assessment",
+      "title": "Visual Condition Assessment of Electrical Distribution Infrastructure",
+      "tagline": "Computer Vision Prototype",
+      "description": "Assistive screening prototype that uses YOLOv8 to detect alignment versus tilt of crossarms and top cleats across 1,686 inspection images, with a Flask interface that gives plain-English summaries and conflict warnings.",
+      "category": "AI & Computer Vision",
+      "technologies": ["Python", "YOLOv8", "Flask", "HTML/CSS", "unittest"],
+      "githubUrl": "https://github.com/girishgowdahr/MinorProject",
+      "featured": false,
+      "sortOrder": 6
+    },
+    {
       "slug": "digital-twin",
       "title": "Digital Twin-Enabled Self-Healing Web Application",
       "tagline": "Team Project (3 members)",
@@ -129,7 +163,7 @@
       "category": "Software Engineering",
       "technologies": ["Java", "Servlet", "HTML", "CSS", "SQL"],
       "featured": true,
-      "sortOrder": 4
+      "sortOrder": 7
     },
     {
       "slug": "population",
@@ -139,7 +173,7 @@
       "category": "Software Engineering",
       "technologies": ["C", "File handling", "CLI"],
       "featured": false,
-      "sortOrder": 5
+      "sortOrder": 8
     }
   ],
   "experience": [],

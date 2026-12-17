@@ -1,3 +1,4 @@
+import { sortLiveFirst } from '../../core/utils/projectOrder';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -56,7 +57,7 @@ export const LobbyPage: React.FC = () => {
 
   const photoUrl = `${baseUrl}/assets/girish_portrait.webp`;
   const profile = summary?.profile;
-  const projects = summary?.featuredProjects || [];
+  const projects = sortLiveFirst(summary?.featuredProjects || []);
   const skillCategories = summary?.skillCategories || [];
   const educations = summary?.education || [];
   const publications = summary?.publications || [];
@@ -228,7 +229,7 @@ export const LobbyPage: React.FC = () => {
         </div>
 
         <div style={projectsGridStyles}>
-          {projects.map((project) => {
+          {projects.slice(0, 4).map((project) => {
             const realLiveUrl = project.liveUrl || project.demoUrl;
             return (
               <article key={project.slug} style={projectCardStyles}>
@@ -288,6 +289,15 @@ export const LobbyPage: React.FC = () => {
             );
           })}
         </div>
+
+        {projects.length > 4 && (
+          <div style={{ marginTop: '1.5rem' }}>
+            <Link to="/projects" style={projectCardLinkStyles}>
+              <span>View all {projects.length} projects</span>
+              <ArrowRight size={14} />
+            </Link>
+          </div>
+        )}
       </section>
 
       {/* 4. TECHNICAL COMPETENCIES (Synced with public-content.json) */}
