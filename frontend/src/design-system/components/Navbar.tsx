@@ -10,6 +10,8 @@ const NAV_ITEMS = [
   { to: '/experience', label: 'Experience' },
 ];
 
+const HAS_BACKEND_API = Boolean((import.meta.env.VITE_API_BASE_URL || '').trim());
+
 type ThemeMode = 'dark' | 'light';
 
 const getInitialTheme = (): ThemeMode => {
@@ -108,15 +110,17 @@ export const Navbar: React.FC = () => {
             <span>Resume</span>
           </a>
 
-          <NavLink
-            to="/dashboard"
-            style={({ isActive }) => systemBadgeStyles(isActive)}
-            title="Access Private Dashboard & Secure Enclave"
-            aria-label="Access Private Dashboard Enclave"
-          >
-            <Shield size={13} color="var(--accent-lavender)" />
-            <span className="portfolio-nav-enclave-label">ENCLAVE</span>
-          </NavLink>
+          {HAS_BACKEND_API && (
+            <NavLink
+              to="/dashboard"
+              style={({ isActive }) => systemBadgeStyles(isActive)}
+              title="Access Private Dashboard & Secure Enclave"
+              aria-label="Access Private Dashboard Enclave"
+            >
+              <Shield size={13} color="var(--accent-lavender)" />
+              <span className="portfolio-nav-enclave-label">ENCLAVE</span>
+            </NavLink>
+          )}
 
           <button
             type="button"

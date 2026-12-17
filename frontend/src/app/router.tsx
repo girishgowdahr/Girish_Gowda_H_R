@@ -2,7 +2,6 @@ import React, { Suspense, lazy } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
 import { AppLayout } from '../design-system/layouts/AppLayout';
 import { LobbyPage } from '../modules/lobby/LobbyPage';
-import { AuthGuard } from './guards/AuthGuard';
 
 const AboutPage = lazy(() =>
   import('../modules/about/AboutPage').then((m) => ({ default: m.AboutPage }))
@@ -24,15 +23,48 @@ const PrivacyNoticePage = lazy(() =>
     default: m.PrivacyNoticePage,
   }))
 );
-const LoginPage = lazy(() =>
-  import('../modules/admin/LoginPage').then((m) => ({ default: m.LoginPage }))
-);
-const DashboardPage = lazy(() =>
-  import('../modules/admin/DashboardPage').then((m) => ({ default: m.DashboardPage }))
-);
 const NotFoundPage = lazy(() =>
   import('../modules/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
 );
+
+const EnclaveLoginRoute = import.meta.env.VITE_API_BASE_URL
+  ? lazy(() => {
+      if (!(import.meta.env.VITE_API_BASE_URL || '').trim()) {
+        return import('../modules/NotFoundPage').then((m) => ({ default: m.NotFoundPage }));
+      }
+      return Promise.all([
+        import('../core/auth/AuthContext'),
+        import('../modules/admin/LoginPage'),
+      ]).then(([authMod, loginMod]) => ({
+        default: () => (
+          <authMod.AuthProvider>
+            <loginMod.LoginPage />
+          </authMod.AuthProvider>
+        ),
+      }));
+    })
+  : NotFoundPage;
+
+const EnclaveDashboardRoute = import.meta.env.VITE_API_BASE_URL
+  ? lazy(() => {
+      if (!(import.meta.env.VITE_API_BASE_URL || '').trim()) {
+        return import('../modules/NotFoundPage').then((m) => ({ default: m.NotFoundPage }));
+      }
+      return Promise.all([
+        import('../core/auth/AuthContext'),
+        import('./guards/AuthGuard'),
+        import('../modules/admin/DashboardPage'),
+      ]).then(([authMod, guardMod, dashMod]) => ({
+        default: () => (
+          <authMod.AuthProvider>
+            <guardMod.AuthGuard>
+              <dashMod.DashboardPage />
+            </guardMod.AuthGuard>
+          </authMod.AuthProvider>
+        ),
+      }));
+    })
+  : NotFoundPage;
 
 const PageLoader: React.FC = () => (
   <div
@@ -68,15 +100,8 @@ export const router = createBrowserRouter(
         { path: 'education', element: withSuspense(<EducationPage />) },
         { path: 'experience', element: withSuspense(<ExperiencePage />) },
         { path: 'privacy', element: withSuspense(<PrivacyNoticePage />) },
-        { path: 'dashboard/login', element: withSuspense(<LoginPage />) },
-        {
-          path: 'dashboard',
-          element: (
-            <AuthGuard>
-              {withSuspense(<DashboardPage />)}
-            </AuthGuard>
-          ),
-        },
+        { path: 'dashboard/login', element: withSuspense(<EnclaveLoginRoute />) },
+        { path: 'dashboard', element: withSuspense(<EnclaveDashboardRoute />) },
         { path: '*', element: withSuspense(<NotFoundPage />) },
       ],
     },

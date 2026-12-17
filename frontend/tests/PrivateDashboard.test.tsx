@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
 import { AuthProvider } from '../src/core/auth/AuthContext';
 import { LoginPage } from '../src/modules/admin/LoginPage';
@@ -8,6 +8,8 @@ import { PersonalBioModule } from '../src/modules/admin/components/PersonalBioMo
 
 describe('Private Dashboard & Master Password Authentication', () => {
   beforeEach(() => {
+    localStorage.clear();
+    sessionStorage.clear();
     vi.restoreAllMocks();
   });
 
@@ -84,5 +86,26 @@ describe('Private Dashboard & Master Password Authentication', () => {
     expect(screen.getByText(/argon2id • zero public leakage/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /change password/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /lock enclave/i })).toBeInTheDocument();
+  });
+
+  it('does not store master password in localStorage when enclave backend is unreachable', async () => {
+    vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('Network unavailable'));
+
+    render(
+      <BrowserRouter>
+        <AuthProvider>
+          <LoginPage />
+        </AuthProvider>
+      </BrowserRouter>
+    );
+
+    const passwordInput = await screen.findByPlaceholderText(/enter your master password/i);
+    fireEvent.change(passwordInput, { target: { value: 'SecretTestPass123' } });
+    fireEvent.click(screen.getByRole('button', { name: /authenticate & enter/i }));
+
+    expect(await screen.findByText(/enclave backend is unavailable/i)).toBeInTheDocument();
+    expect(localStorage.getItem('girish_master_password_vault')).toBeNull();
+    expect(localStorage.getItem('girish_master_configured')).toBeNull();
+    expect(sessionStorage.getItem('girish_master_session')).toBeNull();
   });
 });

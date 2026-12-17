@@ -78,37 +78,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           setUser(null);
         }
       } else {
-        // Fallback check if backend is not running (e.g. static Vite dev / preview)
-        checkLocalFallbackStatus();
+        setIsAuthenticated(false);
+        setSetupRequired(false);
+        setUser(null);
       }
     } catch {
-      // Backend not running, check local fallback
-      checkLocalFallbackStatus();
+      setIsAuthenticated(false);
+      setSetupRequired(false);
+      setUser(null);
     } finally {
       setLoading(false);
     }
   }, []);
-
-  const checkLocalFallbackStatus = () => {
-    const localHash = sessionStorage.getItem('girish_master_session');
-    const hasConfigured = localStorage.getItem('girish_master_configured') === 'true';
-    if (!hasConfigured) {
-      setSetupRequired(true);
-      setIsAuthenticated(false);
-    } else if (localHash === 'authenticated') {
-      setIsAuthenticated(true);
-      setSetupRequired(false);
-      setUser({
-        id: 'owner-local',
-        email: '',
-        displayName: 'Girish Gowda H R',
-        role: 'OWNER',
-      });
-    } else {
-      setIsAuthenticated(false);
-      setSetupRequired(false);
-    }
-  };
 
   useEffect(() => {
     checkAuthStatus();
@@ -153,7 +134,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setUser(data.user);
         setRemainingAttempts(null);
         setLockoutSeconds(null);
-        sessionStorage.setItem('girish_master_session', 'authenticated');
         return true;
       } else {
         const errorMsg = data.error || 'Invalid Master Password';
@@ -165,22 +145,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return false;
       }
     } catch {
-      // Local fallback for offline/static preview
-      const storedPass = localStorage.getItem('girish_master_password_vault');
-      if (storedPass && password === storedPass) {
-        setIsAuthenticated(true);
-        setUser({
-          id: 'owner-local',
-          email: '',
-          displayName: 'Girish Gowda H R',
-          role: 'OWNER',
-        });
-        sessionStorage.setItem('girish_master_session', 'authenticated');
-        return true;
-      } else {
-        setError('Invalid Master Password.');
-        return false;
-      }
+      setError('Enclave backend is unavailable.');
+      return false;
     } finally {
       setLoading(false);
     }
@@ -203,27 +169,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setIsAuthenticated(true);
         setSetupRequired(false);
         setUser(data.user);
-        sessionStorage.setItem('girish_master_session', 'authenticated');
-        localStorage.setItem('girish_master_configured', 'true');
         return true;
       } else {
         setError(data.error || 'Failed to setup Master Password');
         return false;
       }
     } catch {
-      // Local fallback setup
-      localStorage.setItem('girish_master_password_vault', password);
-      localStorage.setItem('girish_master_configured', 'true');
-      sessionStorage.setItem('girish_master_session', 'authenticated');
-      setIsAuthenticated(true);
-      setSetupRequired(false);
-      setUser({
-        id: 'owner-local',
-        email: '',
-        displayName: 'Girish Gowda H R',
-        role: 'OWNER',
-      });
-      return true;
+      setError('Enclave backend is unavailable.');
+      return false;
     } finally {
       setLoading(false);
     }
@@ -239,7 +192,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } catch {
       // ignore
     } finally {
-      sessionStorage.removeItem('girish_master_session');
       setIsAuthenticated(false);
       setUser(null);
       setLoading(false);
@@ -258,7 +210,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       const data = await res.json();
       if (res.ok && data.success) {
-        sessionStorage.removeItem('girish_master_session');
         setIsAuthenticated(false);
         setUser(null);
         return { success: true, message: data.message };
@@ -266,15 +217,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return { success: false, error: data.error || 'Failed to update password' };
       }
     } catch {
-      const stored = localStorage.getItem('girish_master_password_vault');
-      if (stored === currentPass) {
-        localStorage.setItem('girish_master_password_vault', newPass);
-        sessionStorage.removeItem('girish_master_session');
-        setIsAuthenticated(false);
-        setUser(null);
-        return { success: true, message: 'Password updated. Please log in again.' };
-      }
-      return { success: false, error: 'Current password does not match.' };
+      return { success: false, error: 'Enclave backend is unavailable.' };
     }
   };
 

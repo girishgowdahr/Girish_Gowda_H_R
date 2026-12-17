@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import App from '../src/app/App';
+import { router } from '../src/app/router';
 import { clearPortfolioCache } from '../src/core/api/portfolioApi';
 import publicContentJson from '../public/public-content.json';
 import indexHtmlRaw from '../index.html?raw';
@@ -54,6 +55,20 @@ describe('Frontend Skeleton, Content Sync, SEO & Theme Accessibility', () => {
     fireEvent.click(themeBtn);
     expect(document.documentElement.getAttribute('data-theme')).toBe('light');
     expect(screen.getByRole('button', { name: /switch to dark theme/i })).toBeInTheDocument();
+
+    expect(screen.queryByRole('link', { name: /access private dashboard enclave/i })).not.toBeInTheDocument();
+    expect(screen.queryByText('ENCLAVE')).not.toBeInTheDocument();
+  });
+
+  it('serves 404 page on /dashboard and /dashboard/login when VITE_API_BASE_URL is empty', async () => {
+    render(<App />);
+    await router.navigate('/dashboard');
+    expect(await screen.findByRole('heading', { name: /404 — Module Not Found/i })).toBeInTheDocument();
+
+    await router.navigate('/dashboard/login');
+    expect(await screen.findByRole('heading', { name: /404 — Module Not Found/i })).toBeInTheDocument();
+
+    await router.navigate('/');
   });
 
   it('renders synced hero, Hire me bar, Back to top, projects, publications, and excludes unverified claims', async () => {
