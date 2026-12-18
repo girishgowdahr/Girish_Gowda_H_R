@@ -160,7 +160,7 @@
     {
       "slug": "digital-twin",
       "title": "Digital Twin-Enabled Self-Healing Web Application",
-      "tagline": "Team Project (3 members)",
+      "tagline": "Team Project (equal contribution)",
       "description": "Designed and implemented a self-healing web application using Digital Twin technology to monitor systems and auto-recover from failures, applying software system design, testing, and support skills.",
       "category": "Software Engineering",
       "technologies": ["Java", "Servlet", "HTML", "CSS", "SQL"],
