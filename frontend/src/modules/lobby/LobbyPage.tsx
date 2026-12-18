@@ -17,6 +17,7 @@ import {
   Terminal,
 } from 'lucide-react';
 import { ResearchPublicationsSection } from '../../design-system/components/ResearchPublicationsSection';
+import { LinkedinIcon } from '../../design-system/components/SocialIcons';
 import { getPortfolioSummary } from '../../core/api/portfolioApi';
 import { PublicPortfolioSummary } from '../../core/api/types';
 
@@ -143,6 +144,17 @@ export const LobbyPage: React.FC = () => {
             >
               <Terminal size={14} color="var(--accent-lavender)" />
               <span>github.com/girishgowdahr</span>
+            </a>
+            <span style={metaDividerStyles}>•</span>
+            <a
+              href={profile?.linkedinUrl || 'https://www.linkedin.com/in/girish-gowda-h-r-68992924b/'}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={metaLinkStyles}
+              title="View Girish Gowda H R on LinkedIn"
+            >
+              <LinkedinIcon size={14} color="var(--accent-lavender)" />
+              <span>LinkedIn</span>
             </a>
           </div>
         </div>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Shield, Mail } from 'lucide-react';
-import { GithubIcon } from './SocialIcons';
+import { GithubIcon, LinkedinIcon } from './SocialIcons';
 import { NavLink } from 'react-router-dom';
 
 export const Footer: React.FC = () => {
@@ -26,6 +26,17 @@ export const Footer: React.FC = () => {
           >
             <GithubIcon size={14} />
             <span>GitHub</span>
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/girish-gowda-h-r-68992924b/"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={linkStyles}
+            aria-label="LinkedIn Profile"
+          >
+            <LinkedinIcon size={14} />
+            <span>LinkedIn</span>
           </a>
 
           <a
