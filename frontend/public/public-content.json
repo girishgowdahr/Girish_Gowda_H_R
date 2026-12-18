@@ -104,6 +104,7 @@
       "category": "Full-Stack Systems",
       "technologies": ["React 18", "Node.js", "Express.js", "MongoDB", "Mongoose", "JWT", "Recharts", "qrcode.react", "Vite"],
       "githubUrl": "https://github.com/girishgowdahr/FSAD_PBL",
+      "liveUrl": "https://url-shortener-girish.pages.dev/",
       "featured": true,
       "sortOrder": 2
     },
