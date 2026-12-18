@@ -112,8 +112,8 @@ describe('Frontend Skeleton, Content Sync, SEO & Theme Accessibility', () => {
       screen.getByRole('link', { name: /GitHub Source for Automated URL Shortener with Analytics V2/i })
     ).toHaveAttribute('href', 'https://github.com/girishgowdahr/FSAD_PBL');
     expect(
-      screen.queryByRole('link', { name: /Open Automated URL Shortener.*Live Demo/i })
-    ).not.toBeInTheDocument();
+      screen.getByRole('link', { name: /Open Automated URL Shortener.*Live Demo/i })
+    ).toHaveAttribute('href', 'https://url-shortener-girish.pages.dev/');
 
     expect(screen.getByRole('heading', { level: 2, name: /research & publications/i })).toBeInTheDocument();
     expect(
